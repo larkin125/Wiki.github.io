@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#30231f">
+  <meta name="description" content="The Archives — worlds, stories, characters and lore created by Lewis Stockton.">
+  <title>The Archives | Lewis Stockton</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #100e16;
+      --panel: #181520;
+      --panel-2: #211c2b;
+      --line: rgba(205, 190, 225, .14);
+      --text: #f1edf6;
+      --muted: #aaa1b7;
+      --purple: #a98bd0;
+      --purple-bright: #c9afeF;
+      --silver: #d5d0dd;
+      --max: 1240px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(105, 72, 145, .22), transparent 42rem),
+        linear-gradient(180deg, #100e16 0%, #12101a 58%, #0d0c12 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--purple-bright); outline-offset: 4px; }
+    .shell { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topbar { border-bottom: 1px solid var(--line); background: rgba(16,14,22,.78); backdrop-filter: blur(16px); position: sticky; top: 0; z-index: 10; }
+    .topbar-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; letter-spacing: .16em; font-size: .78rem; font-weight: 800; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(201,175,239,.5); border-radius: 10px; color: var(--purple-bright); font-family: Georgia, serif; font-size: 1.2rem; box-shadow: inset 0 0 18px rgba(169,139,208,.12); }
+    .nav { display: flex; gap: 26px; align-items: center; color: var(--muted); font-size: .88rem; }
+    .nav a:hover { color: var(--text); }
+    .nav .nav-cta { border: 1px solid var(--line); border-radius: 999px; padding: 9px 15px; color: var(--silver); }
+    .hero { padding: 86px 0 64px; position: relative; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr); gap: 54px; align-items: center; }
+    .eyebrow { color: var(--purple-bright); text-transform: uppercase; letter-spacing: .24em; font-size: .7rem; font-weight: 800; display: flex; align-items: center; gap: 12px; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--purple); }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.2rem, 7vw, 6.5rem); font-weight: 400; letter-spacing: -.055em; line-height: .98; margin: 22px 0 22px; }
+    h1 span { color: var(--purple-bright); font-style: italic; }
+    .intro { max-width: 620px; color: #bdb5c8; font-size: 1.08rem; line-height: 1.85; margin: 0 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 19px; border-radius: 8px; font-size: .88rem; font-weight: 700; transition: transform .2s, background .2s, border-color .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: #9c7bc5; color: #130f19; box-shadow: 0 8px 28px rgba(126,87,174,.2); }
+    .button-primary:hover { background: #b99add; }
+    .button-secondary { border: 1px solid var(--line); color: var(--silver); background: rgba(255,255,255,.025); }
+    .hero-art { min-height: 370px; position: relative; display: grid; place-items: center; }
+    .orbital { width: min(100%, 410px); aspect-ratio: 1; position: relative; border-radius: 50%; background: radial-gradient(circle at 48% 48%, rgba(165,130,206,.2), rgba(62,46,83,.1) 35%, transparent 68%); }
+    .orbital::before, .orbital::after { content: ""; position: absolute; inset: 9%; border: 1px solid rgba(191,166,222,.23); border-radius: 50%; transform: rotate(-28deg) scaleY(.43); }
+    .orbital::after { inset: 2%; transform: rotate(53deg) scaleY(.38); border-color: rgba(191,166,222,.16); }
+    .orb-core { position: absolute; inset: 25%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #8b70ad, #413052 48%, #17121f 78%); box-shadow: 0 0 75px rgba(145,105,190,.28), inset -18px -20px 35px rgba(0,0,0,.45); }
+    .orb-core::after { content: none; }
+    .star { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #d8c2f5; box-shadow: 0 0 14px #b998e6; }
+    .star.s1 { top: 13%; left: 26%; } .star.s2 { right: 8%; top: 45%; width: 4px; height: 4px; } .star.s3 { bottom: 17%; left: 18%; width: 3px; height: 3px; }
+    .art-label { position: absolute; right: 0; bottom: 18px; border: 1px solid var(--line); border-radius: 8px; background: rgba(24,21,32,.86); padding: 12px 15px; color: var(--muted); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+    .search-wrap { margin-top: 14px; max-width: 590px; position: relative; }
+    .search-wrap svg { position: absolute; left: 17px; top: 50%; transform: translateY(-50%); color: #9e91ad; }
+    .search { width: 100%; height: 54px; padding: 0 18px 0 49px; border-radius: 9px; border: 1px solid rgba(201,175,239,.22); background: rgba(27,23,36,.85); color: var(--text); font: inherit; box-shadow: 0 12px 35px rgba(0,0,0,.12); }
+    .search::placeholder { color: #81788e; }
+    .search-hint { color: #82798e; font-size: .72rem; margin: 9px 0 0 3px; }
+    .section { padding: 55px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
+    .section-kicker { color: var(--purple); text-transform: uppercase; letter-spacing: .2em; font-size: .68rem; font-weight: 800; margin: 0 0 8px; }
+    h2 { font-family: Georgia,serif; font-weight: 400; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.035em; margin: 0; }
+    .section-desc { color: var(--muted); max-width: 490px; margin: 8px 0 0; font-size: .92rem; }
+    .text-link { color: var(--purple-bright); font-size: .84rem; white-space: nowrap; }
+    .text-link:hover { text-decoration: underline; }
+    .world-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .world-card { min-height: 248px; border: 1px solid var(--line); border-radius: 12px; padding: 22px; position: relative; overflow: hidden; background: linear-gradient(145deg, rgba(36,29,48,.96), rgba(23,20,30,.96)); display: flex; flex-direction: column; justify-content: space-between; transition: transform .22s, border-color .22s, background .22s; }
+    .world-card:hover { transform: translateY(-4px); border-color: rgba(201,175,239,.42); background: linear-gradient(145deg, rgba(47,36,63,.98), rgba(23,20,30,.98)); }
+    .world-card::before { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; right: -85px; top: -100px; border: 1px solid rgba(201,175,239,.12); box-shadow: 0 0 0 22px rgba(201,175,239,.025), 0 0 0 46px rgba(201,175,239,.018); }
+    .card-top, .card-bottom { position: relative; z-index: 1; }
+    .card-symbol { width: 42px; height: 42px; border: 1px solid rgba(201,175,239,.25); border-radius: 11px; display: grid; place-items: center; color: var(--purple-bright); background: rgba(169,139,208,.08); margin-bottom: 22px; }
+    .card-symbol svg { width: 21px; height: 21px; }
+    .world-card h3 { font-family: Georgia,serif; font-size: 1.55rem; font-weight: 400; margin: 0 0 7px; }
+    .world-card p { color: var(--muted); font-size: .84rem; margin: 0; max-width: 340px; line-height: 1.7; }
+    .card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; color: #c4b5d8; font-size: .74rem; }
+    .arrow { font-size: 1.2rem; color: var(--purple-bright); }
+    .card-fer a, .card-fer { --accent: #bca17a; }
+    .card-fer .card-symbol { color: #d4b78a; border-color: rgba(212,183,138,.3); }
+    .card-horror .card-symbol { color: #c28c91; border-color: rgba(194,140,145,.3); }
+    .card-faith .card-symbol { color: #9bb6ca; border-color: rgba(155,182,202,.3); }
+    .card-metro .card-symbol { color: #a9b7c1; border-color: rgba(169,183,193,.3); }
+    .card-net .card-symbol { color: #b6a0e4; border-color: rgba(182,160,228,.3); }
+    .card-sci .card-symbol { color: #9ab7b1; border-color: rgba(154,183,177,.3); }
+    .quick-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+    .feature-panel { border: 1px solid var(--line); border-radius: 12px; padding: 27px; background: linear-gradient(135deg, rgba(39,31,52,.9), rgba(22,19,29,.96)); }
+    .feature-panel h3 { font-family: Georgia,serif; font-size: 1.7rem; font-weight: 400; margin: 0 0 9px; }
+    .feature-panel p { color: var(--muted); margin: 0 0 20px; font-size: .9rem; }
+    .quick-links { display: grid; gap: 10px; }
+    .quick-link { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,.02); color: #d8d1e1; font-size: .86rem; }
+    .quick-link:hover { border-color: rgba(201,175,239,.35); background: rgba(169,139,208,.06); }
+    .quick-link span:last-child { color: var(--purple-bright); }
+    .notice { display: flex; gap: 14px; align-items: flex-start; border: 1px solid rgba(191,154,117,.22); background: rgba(113,79,48,.09); padding: 18px 20px; border-radius: 10px; color: #c5b7a8; font-size: .82rem; }
+    .notice strong { color: #dfc6a7; }
+    .notice-icon { color: #d1ae82; font-size: 1.1rem; line-height: 1.5; }
+    .footer { border-top: 1px solid var(--line); padding: 28px 0 38px; color: #81798d; font-size: .78rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .footer a { color: #bba5d7; }
+    .no-results { display: none; padding: 22px; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; grid-column: 1/-1; }
+    @media (max-width: 850px) { .hero-grid { grid-template-columns: 1fr; gap: 12px; } .hero-art { min-height: 270px; } .orbital { width: 270px; } .world-grid { grid-template-columns: repeat(2,1fr); } .quick-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .shell { width: min(100% - 32px, var(--max)); } .topbar-inner { min-height: 62px; } .nav { gap: 14px; font-size: .78rem; } .nav a:not(.nav-cta) { display: none; } .hero { padding: 60px 0 35px; } .hero-art { min-height: 220px; } .orbital { width: 220px; } .art-label { right: 0; bottom: 0; } .world-grid { grid-template-columns: 1fr; } .world-card { min-height: 215px; } .section { padding: 38px 0; } .section-head { align-items: flex-start; flex-direction: column; gap: 12px; } }
+    /* Victorian archive restyle */
+    :root {
+      color-scheme: light;
+      --bg: #e9dfc9;
+      --panel: #f3ead8;
+      --panel-2: #e4d7bd;
+      --line: rgba(74, 48, 36, .24);
+      --text: #30251f;
+      --muted: #756557;
+      --purple: #76564f;
+      --purple-bright: #8b3f3b;
+      --silver: #e7d9bd;
+      --max: 1240px;
+    }
+    body {
+      color: var(--text);
+      background-color: #e9dfc9;
+      background-image:
+        radial-gradient(ellipse at 15% 10%, rgba(255,255,255,.52), transparent 34rem),
+        radial-gradient(ellipse at 85% 45%, rgba(139,103,69,.09), transparent 42rem),
+        repeating-linear-gradient(0deg, rgba(92,66,44,.018) 0, rgba(92,66,44,.018) 1px, transparent 1px, transparent 4px);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .topbar {
+      background: #30231f;
+      border-bottom: 3px double #a98b62;
+      box-shadow: 0 4px 16px rgba(45,30,22,.18);
+      backdrop-filter: none;
+    }
+    .brand { color: #eee1c8; letter-spacing: .19em; font-family: Georgia,serif; }
+    .brand-mark {
+      border: 1px solid #b99b6d; border-radius: 50%; color: #e0c79a;
+      font-family: Georgia,serif; box-shadow: inset 0 0 0 3px rgba(185,155,109,.12);
+    }
+    .nav { color: #c8b99f; font-family: Georgia,serif; }
+    .nav a:hover { color: #fff2d8; }
+    .nav .nav-cta { border: 1px solid #8e7658; border-radius: 2px; color: #ead8b8; }
+    .hero { padding: 76px 0 58px; }
+    .hero::before {
+      content: ""; position: absolute; inset: 18px 0 auto; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(117,83,55,.36), transparent);
+    }
+    .eyebrow, .section-kicker {
+      color: #8b403b; letter-spacing: .22em; font-family: Georgia,serif;
+    }
+    .eyebrow::before { background: #9a7950; }
+    h1 { color: #34261f; letter-spacing: -.035em; font-weight: 400; }
+    h1 span { color: #873f3b; }
+    .intro { color: #69594b; font-size: 1.12rem; }
+    .button { border-radius: 2px; font-family: Georgia,serif; letter-spacing: .035em; }
+    .button-primary { color: #f5ead5; background: #7f3e39; box-shadow: 0 4px 12px rgba(79,42,35,.16); }
+    .button-primary:hover { background: #65312e; }
+    .button-secondary { border: 1px solid #9b805e; color: #5c4033; background: rgba(255,250,237,.42); }
+    .hero-art { min-height: 370px; }
+    .orbital {
+      width: min(100%, 390px); border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,250,235,.7), rgba(190,166,126,.18) 63%, transparent 70%);
+      filter: sepia(.18);
+    }
+    .orbital::before, .orbital::after {
+      inset: 5%; border: 3px double rgba(125,88,54,.55); transform: none; border-radius: 50%;
+      box-shadow: inset 0 0 0 9px rgba(125,88,54,.055), inset 0 0 0 11px rgba(125,88,54,.18);
+    }
+    .orbital::after { inset: 12%; border: 1px solid rgba(125,88,54,.42); box-shadow: none; }
+    .orb-core {
+      inset: 27%; border-radius: 50%;
+      background: radial-gradient(circle at 35% 28%, #a56c5c, #713a35 62%, #442b27 100%);
+      box-shadow: 0 8px 25px rgba(69,42,31,.24), inset 0 0 0 7px rgba(226,197,151,.12), inset 0 0 0 9px rgba(226,197,151,.32);
+    }
+    .orb-core::after { content: "LS"; color: #ead8b8; font-family: Georgia,serif; text-shadow: 0 2px 3px rgba(0,0,0,.35); }
+    .star { display: none; }
+    .art-label {
+      border: 1px solid #a88a62; border-radius: 2px; background: #f0e5cf;
+      color: #6c5140; font-family: Georgia,serif; letter-spacing: .15em;
+      box-shadow: 0 4px 14px rgba(65,43,29,.1);
+    }
+    .search { border: 1px solid #aa906d; border-radius: 2px; background: rgba(255,250,238,.82); color: #35271f; box-shadow: inset 0 1px 3px rgba(70,48,30,.08); }
+    .search::placeholder { color: #8c7b68; }
+    .search-wrap svg { color: #86694d; }
+    .search-hint { color: #897764; }
+    .section { border-top: 1px solid rgba(91,65,43,.12); }
+    h2 { color: #382920; }
+    .section-desc { color: #756354; }
+    .text-link { color: #843f39; }
+    .world-grid { gap: 18px; }
+    .world-card {
+      min-height: 248px; border: 1px solid #b7a080; border-radius: 3px;
+      padding: 23px; background: linear-gradient(145deg, rgba(250,244,229,.96), rgba(231,218,193,.98));
+      box-shadow: 0 4px 12px rgba(72,49,31,.07), inset 0 0 0 4px rgba(255,255,255,.22);
+    }
+    .world-card:hover { border-color: #8d604d; background: linear-gradient(145deg, #fff8e9, #e9dcc2); box-shadow: 0 8px 20px rgba(72,49,31,.12); }
+    .world-card::before {
+      width: 180px; height: 180px; right: -75px; top: -85px; border: 1px solid rgba(128,85,57,.18);
+      box-shadow: 0 0 0 12px rgba(128,85,57,.035), 0 0 0 26px rgba(128,85,57,.025);
+    }
+    .card-symbol { border: 1px solid #b59a73; border-radius: 50%; color: #81443d; background: rgba(255,250,237,.55); }
+    .world-card h3 { color: #392920; }
+    .world-card p { color: #746252; }
+    .card-bottom { color: #795b47; }
+    .arrow { color: #87423b; }
+    .card-fer .card-symbol { color: #82643b; border-color: #b39a70; }
+    .card-horror .card-symbol { color: #8a4541; border-color: #b88d83; }
+    .card-faith .card-symbol { color: #647b83; border-color: #9baeb0; }
+    .card-metro .card-symbol { color: #66716f; border-color: #a0aaa0; }
+    .card-net .card-symbol { color: #76564f; border-color: #b49a87; }
+    .card-sci .card-symbol { color: #65786e; border-color: #9cac9e; }
+    .feature-panel { border: 1px solid #b49a77; border-radius: 3px; background: linear-gradient(135deg, #f5ecd9, #e6d8bd); box-shadow: inset 0 0 0 4px rgba(255,255,255,.22); }
+    .feature-panel h3 { color: #3b2a20; }
+    .feature-panel p { color: #746252; }
+    .quick-link { border: 1px solid #c0aa89; border-radius: 2px; background: rgba(255,250,238,.55); color: #503b2e; }
+    .quick-link:hover { border-color: #93634d; background: #f7eedc; }
+    .quick-link span:last-child { color: #87423b; }
+    .notice { border: 1px solid #c2a77e; border-radius: 2px; background: rgba(174,133,78,.09); color: #6e5945; }
+    .notice strong { color: #79443a; }
+    .notice-icon { color: #956d3e; }
+    .footer { border-top: 3px double #a58b68; color: #796957; background: rgba(71,49,34,.045); }
+    .footer a { color: #843f39; }
+    .no-results { color: #756354; border-color: #b7a080; border-radius: 2px; }
+    @media (max-width: 560px) {
+      .topbar { border-bottom-width: 2px; }
+      .hero { padding-top: 48px; }
+      .hero-art { min-height: 205px; }
+    }
+
+    /* Dark Academia edition */
+    :root{color-scheme:dark;--bg:#171512;--panel:#211e18;--panel-2:#29241d;--line:rgba(184,157,111,.27);--text:#e6dcc7;--muted:#b0a28a;--purple:#a78b61;--purple-bright:#c5a875;--silver:#d6c8aa}
+    body{color:var(--text);background-color:#171512;background-image:radial-gradient(ellipse at 50% -12%,rgba(105,76,48,.22),transparent 42rem),radial-gradient(ellipse at 8% 38%,rgba(74,54,37,.13),transparent 34rem),repeating-linear-gradient(0deg,rgba(215,190,145,.012) 0,rgba(215,190,145,.012) 1px,transparent 1px,transparent 5px);font-family:Georgia,"Times New Roman",serif}
+    .topbar{background:rgba(24,21,17,.96);border-bottom:3px double #806844;box-shadow:0 5px 24px rgba(0,0,0,.38);backdrop-filter:blur(12px)}
+    .brand{color:#e3d5b8;letter-spacing:.19em}.brand-mark{border:1px solid #a88b5d;border-radius:50%;color:#d1b37d;box-shadow:inset 0 0 0 3px rgba(168,139,93,.12),0 0 18px rgba(168,139,93,.08)}
+    .nav{color:#b7a98e}.nav a:hover{color:#f0e5cf}.nav .nav-cta{border:1px solid #806844;border-radius:2px;color:#dfc99e;background:rgba(0,0,0,.12)}
+    .hero{padding:82px 0 65px}.hero::before{background:linear-gradient(90deg,transparent,rgba(168,139,93,.45),transparent)}
+    .eyebrow,.section-kicker{color:#b18c58}.eyebrow::before{background:#a88b5d}h1{color:#e9dfca;text-shadow:0 3px 18px rgba(0,0,0,.35)}h1 span{color:#bd9b68}.intro{color:#b8ad98}
+    .button{border-radius:2px}.button-primary{color:#17130f;background:#b3915e;box-shadow:0 5px 18px rgba(0,0,0,.25)}.button-primary:hover{background:#c7a675}.button-secondary{border:1px solid #806844;color:#d9c8a7;background:rgba(255,255,255,.025)}
+    .orbital{background:radial-gradient(circle,rgba(135,104,65,.20),rgba(45,36,26,.14) 58%,transparent 72%);filter:none}.orbital::before,.orbital::after{border:3px double rgba(173,143,96,.52);box-shadow:inset 0 0 0 9px rgba(173,143,96,.045),inset 0 0 0 11px rgba(173,143,96,.16)}.orbital::after{border:1px solid rgba(173,143,96,.4)}
+    .orb-core{background:radial-gradient(circle at 35% 28%,#80654a,#4b3929 62%,#211b15 100%);box-shadow:0 8px 35px rgba(0,0,0,.5),inset 0 0 0 7px rgba(210,184,139,.08),inset 0 0 0 9px rgba(210,184,139,.30)}.orb-core::after{color:#e1c99b;text-shadow:0 2px 5px #000}
+    .art-label{border:1px solid #806844;border-radius:2px;background:#211c16;color:#c5ad83;box-shadow:0 5px 18px rgba(0,0,0,.35)}
+    .search{border:1px solid #806844;border-radius:2px;background:rgba(31,27,21,.94);color:#e8ddc8;box-shadow:inset 0 1px 4px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.16)}.search::placeholder{color:#8e8069}.search-wrap svg{color:#b09262}.search-hint{color:#8e826e}
+    .section{border-top:1px solid rgba(168,139,93,.17)}h2{color:#e3d7c0}.section-desc{color:#aa9e88}.text-link{color:#c5a875}
+    .world-card{border:1px solid #5e4c35;border-radius:3px;background:linear-gradient(145deg,rgba(43,37,28,.98),rgba(28,25,20,.99));box-shadow:0 7px 22px rgba(0,0,0,.22),inset 0 0 0 3px rgba(191,160,111,.035)}.world-card:hover{border-color:#a18456;background:linear-gradient(145deg,#383024,#211d17);box-shadow:0 12px 28px rgba(0,0,0,.34)}
+    .world-card::before{border-color:rgba(184,153,104,.18);box-shadow:0 0 0 12px rgba(184,153,104,.025),0 0 0 26px rgba(184,153,104,.018)}.card-symbol{border:1px solid #806844;border-radius:50%;color:#c2a16d;background:rgba(0,0,0,.16)}.world-card h3{color:#e5d9c2}.world-card p{color:#a99d87}.card-bottom{color:#b69b70}.arrow{color:#c5a875}
+    .card-fer .card-symbol{color:#c5a875;border-color:#806844}.card-horror .card-symbol{color:#b77c72;border-color:#80554d}.card-faith .card-symbol{color:#9ba9a5;border-color:#586b68}.card-metro .card-symbol{color:#a5a79b;border-color:#66685e}.card-net .card-symbol{color:#b5a2c1;border-color:#6e5b78}.card-sci .card-symbol{color:#9cae9e;border-color:#5b7060}
+    .feature-panel{border:1px solid #665239;border-radius:3px;background:linear-gradient(135deg,#2c261d,#201c16);box-shadow:inset 0 0 0 3px rgba(191,160,111,.035)}.feature-panel h3{color:#e5d9c2}.feature-panel p{color:#a99d87}
+    .quick-link{border:1px solid #5e4c35;border-radius:2px;background:rgba(0,0,0,.13);color:#d4c6ac}.quick-link:hover{border-color:#9a7a4c;background:rgba(170,135,82,.09)}.quick-link span:last-child{color:#c5a875}
+    .notice{border:1px solid rgba(155,111,67,.42);border-radius:2px;background:rgba(105,72,39,.13);color:#b8a88e}.notice strong{color:#d1b17e}.notice-icon{color:#c09b65}
+    .footer{border-top:3px double #806844;color:#8e826e;background:rgba(0,0,0,.12)}.footer a{color:#c5a875}.no-results{color:#aa9e88;border-color:#665239;border-radius:2px}
+    @media(max-width:560px){.topbar{border-bottom-width:2px}.hero{padding-top:48px}}
+
+
+    .brand-mark { overflow: hidden; padding: 0; border-radius: 50%; }
+    .brand-mark img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .orb-core {
+      overflow: hidden;
+      background: #241b25;
+      border: 3px solid rgba(184,153,104,.65);
+      box-shadow: 0 8px 35px rgba(0,0,0,.55), inset 0 0 0 5px rgba(210,184,139,.10);
+    }
+    .orb-core img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  
+    /* Diagonal construction-site status ribbons for universe cards */
+    .world-card {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .world-card::after {
+      content: attr(data-status);
+      position: absolute;
+      z-index: 5;
+      top: 43%;
+      left: -22%;
+      width: 144%;
+      padding: 9px 0 8px;
+      transform: rotate(-28deg);
+      transform-origin: center;
+      text-align: center;
+      white-space: nowrap;
+      color: #17140d;
+      background:
+        repeating-linear-gradient(
+          135deg,
+          #f5dc32 0,
+          #f5dc32 19px,
+          #171511 19px,
+          #171511 38px
+        );
+      border-top: 2px solid #f5dc32;
+      border-bottom: 2px solid #f5dc32;
+      font-family: Inter, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .16em;
+      line-height: 1.2;
+      text-shadow: 0 1px 0 rgba(255,255,255,.18);
+      box-shadow: 0 3px 9px rgba(0,0,0,.55);
+      pointer-events: none;
+    }
+    .world-card[data-status="IN DEVELOPMENT"]::after {
+      color: #17140d;
+    }
+    .world-card[data-status="COMING SOON"]::after {
+      background: repeating-linear-gradient(135deg, #d5c39b 0, #d5c39b 19px, #30271b 19px, #30271b 38px);
+      border-color: #d5c39b;
+      color: #17140d;
+    }
+    .world-card[data-status="ESTABLISHED"]::after {
+      background: repeating-linear-gradient(135deg, #a8b39a 0, #a8b39a 19px, #222b20 19px, #222b20 38px);
+      border-color: #a8b39a;
+      color: #11170f;
+    }
+    @media (max-width: 560px) {
+      .world-card::after {
+        top: 42%;
+        font-size: 9px;
+        padding: 7px 0 6px;
+        letter-spacing: .12em;
+      }
+    }
+
+  
+@font-face {
+  font-family: "LewisStockton";
+  src: url("archive-assets/LewisFont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1, h2, h3, .world-card h3, .feature-panel h3 {
+  font-family: "LewisStockton", Georgia, serif;
+  font-weight: normal;
+  letter-spacing: .015em;
+}
+
+
+
+    /* The introductions are arranged as a shelf of horizontal, leather-bound volumes. */
+    .intro-directory{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:8px;
+      perspective:900px;
+    }
+    .intro-entry{
+      position:relative;
+      display:flex;
+      align-items:center;
+      min-height:49px;
+      padding:7px 15px 7px 20px;
+      overflow:hidden;
+      text-decoration:none;
+      border:1px solid #92764e;
+      border-left:7px solid #b08b58;
+      border-right:3px solid #4a3327;
+      border-radius:3px 6px 6px 3px;
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#4b2927 0%,#321d1d 48%,#241a18 100%);
+      box-shadow:inset 0 1px 0 rgba(255,230,185,.14),
+                 inset 0 -2px 0 rgba(0,0,0,.38),
+                 0 3px 6px rgba(0,0,0,.28);
+      transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+    }
+    .intro-entry:nth-child(4n+2){
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#34443a 0%,#24352d 52%,#192720 100%);
+    }
+    .intro-entry:nth-child(4n+3){
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#59402b 0%,#3e2c20 52%,#2a2019 100%);
+    }
+    .intro-entry:nth-child(4n){
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#3d3430 0%,#2c2522 52%,#201c1a 100%);
+    }
+    .intro-entry::before{
+      content:"";
+      position:absolute;
+      inset:4px 6px;
+      border-top:1px solid rgba(205,174,119,.58);
+      border-bottom:1px solid rgba(205,174,119,.58);
+      pointer-events:none;
+    }
+    .intro-entry::after{
+      content:"✦";
+      position:absolute;
+      left:9px;
+      top:50%;
+      transform:translateY(-50%);
+      color:#d1b27a;
+      font-size:.75rem;
+      text-shadow:0 1px 2px #130e0b;
+      pointer-events:none;
+    }
+    .intro-entry:hover{
+      transform:translateX(4px) rotateX(-1deg);
+      filter:brightness(1.15);
+      border-color:#d0ad70;
+      box-shadow:inset 0 1px 0 rgba(255,230,185,.2),0 5px 12px rgba(0,0,0,.4);
+    }
+    .intro-entry span{
+      display:flex;
+      align-items:center;
+      min-width:0;
+      width:100%;
+      padding-left:13px;
+    }
+    .intro-entry small,.intro-entry em,.intro-entry b{display:none}
+    .intro-entry strong{
+      display:block;
+      width:100%;
+      color:#ead8b4;
+      font-family:"LewisStockton",Georgia,serif;
+      font-size:1rem;
+      font-weight:400;
+      letter-spacing:.055em;
+      line-height:1.2;
+      text-align:center;
+      text-shadow:0 1px 2px rgba(0,0,0,.8);
+    }
+    .directory-split{display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);align-items:start;gap:30px}
+    .split-heading{
+      border-bottom:1px solid rgba(184,157,111,.42);
+    }
+    .split-heading h3{color:#e4d2ae}
+    .section-kicker{color:#b99a68}
+    .section-head h2,.hero h1{ text-shadow:0 2px 8px rgba(0,0,0,.45); }
+    .settings-column .world-card{
+      border-radius:3px;
+      border:1px solid #70583a;
+      background:linear-gradient(145deg,#302820,#211c17);
+      box-shadow:inset 0 0 0 2px rgba(190,157,103,.045),0 5px 15px rgba(0,0,0,.2);
+    }
+    .settings-column .world-card:hover{
+      transform:translateY(-2px);
+      border-color:#b08b58;
+      background:linear-gradient(145deg,#403326,#292119);
+      box-shadow:0 8px 18px rgba(0,0,0,.32);
+    }
+    .settings-column .world-card::before{
+      border-color:rgba(184,153,104,.10);
+      box-shadow:none;
+    }
+    .settings-column .card-symbol{
+      border-color:#806844;
+      color:#c2a16d;
+      background:rgba(0,0,0,.18);
+    }
+    @media(max-width:850px){
+      .directory-split{grid-template-columns:1fr}
+      .split-heading{min-height:0}
+      .intro-directory{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:560px){
+      .intro-directory{grid-template-columns:1fr}
+      .settings-column .world-grid{grid-template-columns:1fr}
+    }
+
+
+    /* Settings directory: matching leather-bound volumes on a second shelf. */
+    .settings-column .world-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:8px;
+    }
+    .settings-column .world-card{
+      display:flex;
+      align-items:center;
+      min-height:49px;
+      height:auto;
+      padding:7px 15px 7px 20px;
+      overflow:hidden;
+      position:relative;
+      border:1px solid #92764e;
+      border-left:7px solid #b08b58;
+      border-right:3px solid #4a3327;
+      border-radius:3px 6px 6px 3px;
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#4b2927 0%,#321d1d 48%,#241a18 100%);
+      box-shadow:inset 0 1px 0 rgba(255,230,185,.14),
+                 inset 0 -2px 0 rgba(0,0,0,.38),
+                 0 3px 6px rgba(0,0,0,.28);
+      transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+      text-decoration:none;
+    }
+    .settings-column .world-card:nth-child(4n+2){
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#34443a 0%,#24352d 52%,#192720 100%);
+    }
+    .settings-column .world-card:nth-child(4n+3){
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#59402b 0%,#3e2c20 52%,#2a2019 100%);
+    }
+    .settings-column .world-card:nth-child(4n){
+      background:
+        linear-gradient(90deg,rgba(255,255,255,.055),transparent 8%,transparent 91%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+        linear-gradient(105deg,#3d3430 0%,#2c2522 52%,#201c1a 100%);
+    }
+    .settings-column .world-card::before{
+      content:"";
+      position:absolute;
+      inset:4px 6px;
+      border-top:1px solid rgba(205,174,119,.58);
+      border-bottom:1px solid rgba(205,174,119,.58);
+      pointer-events:none;
+      opacity:1;
+    }
+    .settings-column .world-card:hover{
+      transform:translateX(4px);
+      filter:brightness(1.15);
+      border-color:#d0ad70;
+      box-shadow:inset 0 1px 0 rgba(255,230,185,.2),0 5px 12px rgba(0,0,0,.4);
+    }
+    .settings-column .world-card .card-top{
+      display:flex;
+      align-items:center;
+      width:100%;
+      min-width:0;
+      padding:0 0 0 13px;
+      margin:0;
+    }
+    .settings-column .world-card .card-symbol,
+    .settings-column .world-card .card-bottom,
+    .settings-column .world-card p,
+    .settings-column .world-card .arrow,
+    .settings-column .world-card::after{
+      display:none !important;
+    }
+    .settings-column .world-card h3{
+      margin:0;
+      width:100%;
+      color:#ead8b4;
+      font-family:"LewisStockton",Georgia,serif;
+      font-size:1rem;
+      font-weight:400;
+      letter-spacing:.055em;
+      line-height:1.2;
+      text-align:center;
+      text-shadow:0 1px 2px rgba(0,0,0,.8);
+    }
+    @media(max-width:850px){
+      .settings-column .world-grid{grid-template-columns:1fr}
+    }
+
+
+    /* Upright volumes in the Settings shelf: icon, title, then short description. */
+    .settings-column .world-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      align-items:stretch;
+    }
+    .settings-column .world-card{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      align-items:stretch;
+      min-height:205px;
+      height:100%;
+      padding:18px 13px 16px;
+      overflow:hidden;
+      text-decoration:none;
+      border:1px solid #92764e;
+      border-top:5px solid #b08b58;
+      border-bottom:4px solid #4a3327;
+      border-radius:5px 5px 3px 3px;
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.055),transparent 10%,transparent 90%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 4px),
+        linear-gradient(145deg,#4b2927 0%,#321d1d 52%,#241a18 100%);
+      box-shadow:inset 1px 0 0 rgba(255,230,185,.12),
+                 inset -2px 0 0 rgba(0,0,0,.25),
+                 0 4px 8px rgba(0,0,0,.3);
+      transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+    }
+    .settings-column .world-card:nth-child(4n+2){
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.055),transparent 10%,transparent 90%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 4px),
+        linear-gradient(145deg,#34443a 0%,#24352d 52%,#192720 100%);
+    }
+    .settings-column .world-card:nth-child(4n+3){
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.055),transparent 10%,transparent 90%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 4px),
+        linear-gradient(145deg,#59402b 0%,#3e2c20 52%,#2a2019 100%);
+    }
+    .settings-column .world-card:nth-child(4n){
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.055),transparent 10%,transparent 90%,rgba(0,0,0,.28)),
+        repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 4px),
+        linear-gradient(145deg,#3d3430 0%,#2c2522 52%,#201c1a 100%);
+    }
+    .settings-column .world-card::before{
+      content:"";
+      position:absolute;
+      inset:6px 5px;
+      border-left:1px solid rgba(205,174,119,.42);
+      border-right:1px solid rgba(205,174,119,.42);
+      pointer-events:none;
+      opacity:1;
+      box-shadow:none;
+    }
+    .settings-column .world-card:hover{
+      transform:translateY(-3px);
+      filter:brightness(1.14);
+      border-color:#d0ad70;
+      box-shadow:0 8px 15px rgba(0,0,0,.4);
+    }
+    .settings-column .world-card .card-top{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+      width:100%;
+      min-width:0;
+      padding:0;
+      margin:0;
+      text-align:center;
+    }
+    .settings-column .world-card .card-symbol{
+      display:flex !important;
+      align-items:center;
+      justify-content:center;
+      width:48px;
+      height:48px;
+      min-width:48px;
+      margin:0 auto 12px;
+      border:1px solid rgba(207,174,119,.75);
+      border-radius:50%;
+      color:#d4b77f;
+      background:rgba(0,0,0,.18);
+      box-shadow:inset 0 0 0 3px rgba(207,174,119,.08);
+    }
+    .settings-column .world-card .card-symbol svg{
+      width:25px;
+      height:25px;
+    }
+    .settings-column .world-card .card-bottom,
+    .settings-column .world-card .arrow,
+    .settings-column .world-card::after{
+      display:none !important;
+    }
+    .settings-column .world-card h3{
+      display:block;
+      margin:0 0 8px;
+      width:100%;
+      color:#ead8b4;
+      font-family:"LewisStockton",Georgia,serif;
+      font-size:1rem;
+      font-weight:400;
+      letter-spacing:.055em;
+      line-height:1.25;
+      text-align:center;
+      text-shadow:0 1px 2px rgba(0,0,0,.8);
+    }
+    .settings-column .world-card p{
+      display:block !important;
+      margin:0 auto;
+      max-width:28ch;
+      color:#c8b99e;
+      font-family:Georgia,serif;
+      font-size:.82rem;
+      font-weight:400;
+      line-height:1.45;
+      text-align:center;
+    }
+    @media(max-width:850px){
+      .settings-column .world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:560px){
+      .settings-column .world-grid{grid-template-columns:1fr}
+      .settings-column .world-card{min-height:180px}
+    }
+
+
+    .settings-column .world-card .card-symbol{
+      display:flex !important;
+      align-items:center;
+      justify-content:center;
+      width:72px;
+      height:72px;
+      min-width:72px;
+      margin:0 auto 10px;
+      padding:0;
+      border:0;
+      border-radius:0;
+      color:inherit;
+      background:transparent;
+      box-shadow:none;
+    }
+    .settings-column .world-card .card-symbol img{
+      display:block;
+      width:68px;
+      height:68px;
+      object-fit:contain;
+      object-position:center;
+      border:0;
+      border-radius:3px;
+      box-shadow:0 2px 5px rgba(0,0,0,.32);
+    }
+
+
+    /* Original circular emblems sit to the left; lettering is offset to keep them visible. */
+    .settings-column .world-card::before{
+      display:none !important;
+      content:none !important;
+    }
+    .settings-column .world-card .card-top{
+      position:relative;
+      z-index:1;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      justify-content:center;
+      width:100%;
+      min-width:0;
+      min-height:100%;
+      padding:0 0 0 104px;
+      margin:0;
+      text-align:left;
+    }
+    .settings-column .world-card .card-symbol{
+      position:absolute;
+      z-index:0;
+      left:-5px;
+      top:50%;
+      transform:translateY(-50%);
+      display:block !important;
+      width:164px;
+      height:164px;
+      min-width:164px;
+      margin:0;
+      padding:0;
+      border:0;
+      border-radius:0;
+      background:transparent;
+      box-shadow:none;
+      opacity:.48;
+      pointer-events:none;
+    }
+    .settings-column .world-card .card-symbol img{
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      border:0;
+      border-radius:0;
+      box-shadow:none;
+    }
+    .settings-column .world-card h3,
+    .settings-column .world-card p{
+      position:relative;
+      z-index:2;
+      width:100%;
+      text-align:left;
+    }
+    .settings-column .world-card h3{
+      margin:0 0 9px;
+      text-shadow:0 2px 5px rgba(0,0,0,.98),0 0 10px rgba(0,0,0,.9);
+    }
+    .settings-column .world-card p{
+      max-width:none;
+      margin:0;
+      text-shadow:0 1px 4px rgba(0,0,0,.98),0 0 8px rgba(0,0,0,.9);
+    }
+    @media(max-width:560px){
+      .settings-column .world-card .card-top{padding-left:92px}
+      .settings-column .world-card .card-symbol{width:146px;height:146px;min-width:146px;left:-8px}
+    }
+
+  
+    /* Settings directory: alternating left/right reading order. */
+    .settings-column .world-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+    @media(max-width:560px){.settings-column .world-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="index.html" aria-label="The Archives home"><span class="brand-mark"><img src="archive-assets/lewis-stockton-icon.webp" alt="" /></span><span>LEWIS STOCKTON</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#universes">Universes</a>
+        <a href="#explore">Explore</a>
+        <a class="nav-cta" href="main-menu.html">Original Wiki ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow">The collected works of Lewis Stockton</div>
+          <h1>The <span>Archives.</span></h1>
+          <p class="intro">Worlds to get lost in. Stories to uncover. Characters, histories and ideas gathered in one place. Step inside the archive and explore the many worlds of Lewis Stockton.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#universes">Explore the universes <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="main-menu.html">Browse the existing wiki</a>
+          </div>
+          <div class="search-wrap">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg>
+            <input class="search" id="archiveSearch" type="search" placeholder="Find a setting..." aria-label="Search universes">
+            <p class="search-hint">Search the settings directory.</p>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbital"><div class="orb-core"><img src="archive-assets/lewis-stockton-icon.webp" alt="Lewis Stockton illustrated portrait" /></div><i class="star s1"></i><i class="star s2"></i><i class="star s3"></i></div>
+          <div class="art-label">Worlds · Stories · Lore</div>
+
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" id="universes">
+      <div class="shell">
+        <div class="section-head"><div><p class="section-kicker">The collected worlds</p><h2>Explore the archive</h2><p class="section-desc">Start with an introduction or go directly to a setting.</p></div></div>
+        <div class="directory-split">
+          <div class="intro-column">
+            <div class="split-heading"><p class="section-kicker">Start here</p><h3>Introduction to the setting</h3><p>Brief guides for readers discovering each world.</p></div>
+            <div class="intro-directory"><a class="intro-entry" href="introductions/world-of-fera.html">
+            <span><small>SETTING GUIDE</small><strong>The World of Fera</strong><em>A starting point for the world, its history and its lore.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/mortal-appetite.html">
+            <span><small>SETTING GUIDE</small><strong>Mortal Appetite</strong><em>An introduction to the series and its setting.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/faithless.html">
+            <span><small>SETTING GUIDE</small><strong>Faithless</strong><em>An introduction to the setting and its characters.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/metro-of-ashes.html">
+            <span><small>SETTING GUIDE</small><strong>Metro of Ashes</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/net.html">
+            <span><small>SETTING GUIDE</small><strong>.Net</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/void-apostasy.html">
+            <span><small>SETTING GUIDE</small><strong>Void Apostasy</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/citadel-of-darkness.html">
+            <span><small>SETTING GUIDE</small><strong>Citadel of Darkness</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/tunnels-of-despair.html">
+            <span><small>SETTING GUIDE</small><strong>Tunnels of Despair</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/the-way-the-stars-fall.html">
+            <span><small>SETTING GUIDE</small><strong>The Way the Stars Fall</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/dead-north.html">
+            <span><small>SETTING GUIDE</small><strong>Dead North</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/velvet-veil.html">
+            <span><small>SETTING GUIDE</small><strong>Velvet Veil</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a><a class="intro-entry" href="introductions/the-long-war.html">
+            <span><small>SETTING GUIDE</small><strong>The Long War</strong><em>A brief overview and guide for new readers.</em></span><b>Read introduction ↗</b>
+          </a></div>
+          </div>
+          <div class="settings-column">
+            <div class="split-heading"><p class="section-kicker">Browse the archive</p><h3>The settings</h3><p>Go straight to a world and explore its records.</p></div>
+            <div class="world-grid" id="worldGrid">
+<a class="world-card card-fer" data-search="world of fera fera fantasy magic aether nations history races" href="settings/world-of-fera/index.html" data-status="IN DEVELOPMENT">
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/world-of-fera.png" alt="" /></div><h3>The World of Fera</h3><p>An expansive fantasy setting of nations, peoples, magic, history and conflict.</p></div>
+            <div class="card-bottom"><span>Fantasy · Worldbuilding</span><span class="arrow">↗</span></div>
+          </a>
+<a class="world-card card-horror" data-search="mortal appetite horror chloe arend concordia mortis an education in flesh" href="settings/mortal-appetite/index.html" data-status="IN DEVELOPMENT">
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/mortal-appetite.png" alt="" /></div><h3>Mortal Appetite</h3><p>A dark psychological horror series exploring appetite, identity and the human condition.</p></div>
+            <div class="card-bottom"><span>Horror · Fiction</span><span class="arrow">↗</span></div>
+          </a>
+<a class="world-card" data-search="citadel of darkness william blake limbo horror novel" href="settings/citadel-of-darkness/index.html" data-status="IN DEVELOPMENT">
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/citadel-of-darkness.png" alt="" /></div><h3>Citadel of Darkness</h3><p>A writer trapped in Limbo must turn creativity itself into a way home.</p></div>
+            <div class="card-bottom"><span>Novel · Dark fantasy</span><span class="arrow">↗</span></div>
+          </a>
+<a class="world-card card-faith" data-search="faithless faith hopkins contemporary drama characters" href="settings/faithless/index.html" data-status="IN DEVELOPMENT">
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/faithless.png" alt="" /></div><h3>Faithless</h3><p>A raw, character-driven contemporary drama about anger, survival and fragile connections.</p></div>
+            <div class="card-bottom"><span>Drama · Characters</span><span class="arrow">↗</span></div>
+          </a>
+<a class="world-card card-sci" data-search="void apostasy science fiction empire aliens mutants heretics space" href="settings/void-apostasy/index.html" data-status="IN DEVELOPMENT">
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/void-apostasy.png" alt="" /></div><h3>Void Apostasy</h3><p>A far-future human Empire struggling to survive against aliens, mutants and heresy.</p></div>
+            <div class="card-bottom"><span>Science fiction · Space opera</span><span class="arrow">↗</span></div>
+          </a>
+<a class="world-card card-horror" data-status="IN DEVELOPMENT" data-search="dead north violet quinn horror winter snow" href="settings/dead-north/index.html">
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/dead-north.png" alt="" /></div><h3>Dead North</h3><p>A northern horror setting featuring Dr Violet Quinn.</p></div>
+            <div class="card-bottom"><span>Horror · Setting</span><span class="arrow">↗</span></div>
+          </a>
+<a class="world-card card-horror" data-status="IN DEVELOPMENT" data-search="velvet veil vampire masquerade lucien" href="settings/velvet-veil/index.html">
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/velvet-veil.png" alt="" /></div><h3>Velvet Veil</h3><p>A vampire-themed setting of masks, intrigue and the night.</p></div>
+            <div class="card-bottom"><span>Gothic · Vampire fiction</span><span class="arrow">↗</span></div>
+          </a>
+<a class="world-card card-net" data-search="net .net cyberpunk science fiction hacker" href="settings/net/index.html" data-status="IN DEVELOPMENT">
+            <div class="card-top"><div class="card-symbol"><img src="archive-assets/net.png" alt="" /></div><h3>.Net</h3><p>A cyberpunk setting of networks, technology, identity and the people navigating the digital world.</p></div>
+            <div class="card-bottom"><span>Cyberpunk · Science fiction</span><span class="arrow">↗</span></div>
+          </a>
+<a class="world-card" data-search="tunnels of despair horror underground" href="settings/tunnels-of-despair/index.html" data-status="IN DEVELOPMENT">
+            <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21V11a9 9 0 0 1 18 0v10M7 21v-9a5 5 0 0 1 10 0v9M11 21v-9a1 1 0 0 1 2 0v9"/></svg></div><h3>Tunnels of Despair</h3><p>An unsettling setting of dark passages, hidden places and things best left undiscovered.</p></div>
+            <div class="card-bottom"><span>Horror · Setting</span><span class="arrow">↗</span></div>
+          </a>
+<a class="world-card" data-search="the way the stars fall science fiction" href="main-menu.html#the-way-the-stars-fall" data-status="IN DEVELOPMENT">
+            <div class="card-top"><div class="card-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 2 2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg></div><h3>The Way the Stars Fall</h3><p>Another corner of the archive, waiting to be explored.</p></div>
+            <div class="card-bottom"><span>Fiction · Universe</span><span class="arrow">↗</span></div>
+          </a>
+<a class="world-card card-sci" data-status="IN DEVELOPMENT" data-search="the long war" href="main-menu.html#the-long-war">
+            <div class="card-top"><div class="card-symbol">⚔</div><h3>The Long War</h3><p>A setting currently being developed.</p></div>
+            <div class="card-bottom"><span>Setting · In development</span><span class="arrow">↗</span></div>
+          </a>
+          </div>
+        
+            </div>
+            <div class="no-results" id="noResults">No matching settings found. Try another search.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="section" id="explore">
+      <div class="shell">
+        <div class="section-head"><div><p class="section-kicker">Beyond the worlds</p><h2>Explore the archive</h2><p class="section-desc">Not everything here belongs to a single universe. Find the books, roleplay material and other creative work.</p></div></div>
+        <div class="quick-grid">
+          <div class="feature-panel"><p class="section-kicker">The wider collection</p><h3>Stories in many forms.</h3><p>Browse published and unpublished books, fanfiction, roleplay characters and the creative material behind the settings.</p><a class="button button-secondary" href="main-menu.html">Open the original wiki index ↗</a></div>
+          <div class="quick-links">
+            <a class="quick-link" href="5.-books/list-of-books.html"><span>Books & novels</span><span>↗</span></a>
+            <a class="quick-link" href="5.-books/list-of-fanfictions.html"><span>Fanfiction</span><span>↗</span></a>
+            <a class="quick-link" href="https://larkin125.github.io/Wiki.github.io/Roleplay%20Starters"><span>Roleplay starters</span><span>↗</span></a>
+            <a class="quick-link" href="main-menu.html#change-log"><span>Change log</span><span>↗</span></a>
+          </div>
+        </div>
+        <div style="height:18px"></div>
+        <div class="notice"><span class="notice-icon">ⓘ</span><div><strong>Content notice</strong><br>Some works in this archive contain mature themes, violence and other adult subject matter. Individual works may carry their own content warnings.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="shell footer-inner"><span>© <span id="year"></span> Lewis Stockton · The Archives</span><span>Worlds · Stories · Characters · Lore</span><a href="main-menu.html">Access the original wiki ↗</a></div></footer>
+  <script>
+    const search = document.getElementById('archiveSearch');
+    const cards = [...document.querySelectorAll('.world-card')];
+    const noResults = document.getElementById('noResults');
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const match = !query || (card.dataset.search + ' ' + card.innerText).toLocaleLowerCase().includes(query);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      noResults.style.display = visible ? 'none' : 'block';
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

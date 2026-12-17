@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17120f">
+<title>The World of Fera | The Archives</title>
+<style>
+:root{--ink:#17120f;--ink2:#211915;--panel:#282019;--panel2:#30251d;--paper:#e4d2ae;--muted:#b7a58a;--brass:#b79a68;--red:#873e36;--line:rgba(190,160,111,.3);--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#463126 0,transparent 42rem),linear-gradient(#17120f,#100d0b 78%);color:var(--paper);font:16px/1.65 Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}a:hover{color:#f3dfb9}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+.top{background:rgba(18,14,12,.95);border-bottom:3px double var(--brass);position:sticky;top:0;z-index:5}
+.topin{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;color:#e8d7b7}.brand b{color:var(--brass);font-size:1rem;margin-right:10px}
+.nav{display:flex;gap:24px;color:var(--muted);font-size:.88rem}.nav a:last-child{border:1px solid var(--line);padding:7px 12px}
+.breadcrumb{padding:23px 0 0;color:#9f8c72;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}
+.hero{padding:38px 0 44px;display:grid;grid-template-columns:1fr 330px;gap:48px;align-items:center;border-bottom:1px solid var(--line)}
+.kicker{color:var(--brass);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}
+h1{font-size:clamp(3rem,7vw,5.6rem);line-height:.98;font-weight:400;letter-spacing:-.045em;margin:15px 0 18px}
+h1 em{color:#c08a70;font-weight:400}
+.lede{font-size:1.08rem;color:#c5b59a;max-width:690px;margin:0 0 22px}
+.meta{display:flex;gap:10px;flex-wrap:wrap}.tag{border:1px solid var(--line);padding:5px 10px;color:#c7b28e;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.seal{width:280px;aspect-ratio:1;border-radius:50%;padding:10px;border:3px double var(--brass);box-shadow:0 0 0 8px rgba(183,154,104,.06),0 18px 40px #090706;justify-self:center;background:#0d0b09}
+.seal img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.contents{padding:42px 0 58px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}
+.eyebrow{color:#b28d63;text-transform:uppercase;letter-spacing:.2em;font-size:.68rem}
+h2{font-size:2.25rem;font-weight:400;line-height:1.1;margin:5px 0 0}
+.sub{color:var(--muted);font-size:.9rem;margin:7px 0 0}
+.index{color:#b28d63;font-size:.78rem;letter-spacing:.1em}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.tile{position:relative;min-height:188px;border:1px solid var(--line);background:linear-gradient(145deg,#30251d,#201813);padding:22px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:.2s}
+.tile:before{content:"";position:absolute;width:160px;height:160px;border:1px solid rgba(183,154,104,.13);border-radius:50%;right:-75px;top:-80px;box-shadow:0 0 0 15px rgba(183,154,104,.025),0 0 0 30px rgba(183,154,104,.02)}
+.tile:hover{transform:translateY(-3px);border-color:#b79a68;background:linear-gradient(145deg,#3b2c21,#241912)}
+.tile>*{position:relative}.tile-art{height:86px;margin:-4px -4px 14px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(183,154,104,.18);background:linear-gradient(180deg,rgba(10,8,6,.22),transparent)}.tile-art img{width:100%;height:100%;object-fit:contain;opacity:.88}.tile-copy{display:block}.tile .num{color:#b79a68;font-size:.7rem;letter-spacing:.18em}.tile h3{font-size:1.55rem;font-weight:400;margin:12px 0 5px}.tile p{font-size:.85rem;color:#b8a68d;margin:0;max-width:290px}.tile .go{color:#c49a6c;align-self:flex-end;font-size:1.2rem}.subvolume{display:block;color:#b99a60;font-size:.72rem;letter-spacing:.04em;margin-top:10px}
+.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:22px}
+.panel{border:1px solid var(--line);background:rgba(39,29,22,.8);padding:25px}
+.panel h3{font-size:1.65rem;font-weight:400;margin:0 0 8px}.panel p{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:9px}.links a{border-bottom:1px solid var(--line);padding:9px 2px;color:#d8c5a3;font-size:.88rem}.links a:after{content:" ↗";color:#b28d63}
+.record-list{display:grid;gap:0}.record{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:.88rem}.record small{color:#9e896f;white-space:nowrap}
+.quote{margin:28px 0 0;padding:18px 22px;border-left:3px solid var(--red);background:rgba(135,62,54,.1);color:#c7b79c;font-style:italic}
+footer{border-top:3px double var(--brass);padding:23px 0 35px;color:#8f7d66;font-size:.76rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:28px}.seal{width:220px;grid-row:1}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower{grid-template-columns:1fr}}
+@media(max-width:540px){.wrap{width:calc(100% - 30px)}.nav{gap:12px;font-size:.75rem}.nav a:nth-child(2),.nav a:nth-child(3){display:none}.feature-grid{grid-template-columns:1fr}.tile{min-height:155px}.hero{padding-top:24px}.seal{width:190px}.links{grid-template-columns:1fr}}
+
+@font-face {
+  font-family: "LewisStockton";
+  src: url("../../archive-assets/LewisFont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1, h2, h3, .section-title {
+  font-family: "LewisStockton", Georgia, serif;
+  font-weight: normal;
+  letter-spacing: .015em;
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin"><a class="brand" href="../../index.html"><b>✦</b> The Stockton Archives</a><nav class="nav"><a href="#overview">Overview</a><a href="#index">Archive Index</a><a href="#records">Records</a><a href="../../index.html">Main Archive ↗</a></nav></div></header>
+<main class="wrap">
+<div class="breadcrumb">The Archives&nbsp; / &nbsp;Universes&nbsp; / &nbsp;The World of Fera</div>
+<section class="hero" id="overview">
+<div><div class="kicker">Universe dossier &nbsp;·&nbsp; Catalogue No. 001</div>
+<h1>The World<br>of <em>Fera</em></h1>
+<p class="lede">A world shaped by empires, ancient powers and the long shadows of history. Explore its peoples, nations, conflicts, legends and the forces that bind its history together.</p>
+<div class="meta"><span class="tag">Fantasy</span><span class="tag">Alternate history</span><span class="tag">Active archive</span></div></div>
+<div class="seal"><img src="../../archive-assets/world-of-fera.webp" alt="The World of Fera emblem"></div>
+</section>
+<section class="contents" id="index">
+<div class="section-head"><div><div class="eyebrow">The collected volumes</div><h2>Explore the Universe</h2><p class="sub">Browse Fera's records by subject. Each volume opens its own catalogue of articles.</p></div><div class="index">TEN COLLECTIONS</div></div>
+<div class="feature-grid">
+<a class="tile" href="articles/cosmology-and-religion/index.html">
+<div class="tile-art"><img src="../../archive-assets/history.svg" alt="" aria-hidden="true"></div>
+<div class="tile-copy"><div class="num">VOL. I · BELIEF & THE HEAVENS</div><h3>Cosmology & Religion</h3><p>Astrology, the Pantheon, deities, beliefs and the wider order of the cosmos.</p><span class="subvolume">Includes: Astrology · The Pantheon</span></div><span class="go">↗</span></a>
+<a class="tile" href="articles/time-and-events/index.html">
+<div class="tile-art"><img src="../../archive-assets/history.svg" alt="" aria-hidden="true"></div>
+<div class="tile-copy"><div class="num">VOL. II · THE PASSAGE OF TIME</div><h3>Time & Events</h3><p>Calendars, significant occasions, historical events and commemorations.</p><span class="subvolume">Includes: Calendar · Events</span></div><span class="go">↗</span></a>
+<a class="tile" href="articles/items-and-architecture/index.html">
+<div class="tile-art"><img src="../../archive-assets/lands.svg" alt="" aria-hidden="true"></div>
+<div class="tile-copy"><div class="num">VOL. III · MADE & BUILT</div><h3>Items and Architecture</h3><p>Objects, equipment, structures, buildings and notable works of craftsmanship.</p><span class="subvolume">Includes: Artistic Renditions</span></div><span class="go">↗</span></a>
+<a class="tile" href="articles/languages/index.html">
+<div class="tile-art"><img src="../../archive-assets/peoples.svg" alt="" aria-hidden="true"></div>
+<div class="tile-copy"><div class="num">VOL. IV · WORDS & WRITING</div><h3>Languages</h3><p>Languages, scripts, naming traditions and forms of communication.</p></div><span class="go">↗</span></a>
+<a class="tile" href="articles/locations/index.html">
+<div class="tile-art"><img src="../../archive-assets/lands.svg" alt="" aria-hidden="true"></div>
+<div class="tile-copy"><div class="num">VOL. V · THE LANDS</div><h3>Locations</h3><p>Continents, regions, provinces, cities, settlements and places of note.</p></div><span class="go">↗</span></a>
+<a class="tile" href="articles/nations-and-cultures/index.html">
+<div class="tile-art"><img src="../../archive-assets/nations.svg" alt="" aria-hidden="true"></div>
+<div class="tile-copy"><div class="num">VOL. VI · STATES & SOCIETIES</div><h3>Nations & Cultures</h3><p>Nations, empires, kingdoms, communities, customs and cultural identities.</p></div><span class="go">↗</span></a>
+<a class="tile" href="articles/organisations/index.html">
+<div class="tile-art"><img src="../../archive-assets/nations.svg" alt="" aria-hidden="true"></div>
+<div class="tile-copy"><div class="num">VOL. VII · ORDERS & INSTITUTIONS</div><h3>Organisations</h3><p>Guilds, institutions, military bodies, companies, societies and factions.</p></div><span class="go">↗</span></a>
+<a class="tile" href="articles/people/index.html">
+<div class="tile-art"><img src="../../archive-assets/characters.svg" alt="" aria-hidden="true"></div>
+<div class="tile-copy"><div class="num">VOL. VIII · THE PEOPLE</div><h3>People</h3><p>Notable figures, biographies, families, leaders and personalities.</p></div><span class="go">↗</span></a>
+<a class="tile" href="articles/races/index.html">
+<div class="tile-art"><img src="../../archive-assets/peoples.svg" alt="" aria-hidden="true"></div>
+<div class="tile-copy"><div class="num">VOL. IX · THE PEOPLES</div><h3>Races</h3><p>Species, ancestries, peoples and the distinctive traits of each.</p></div><span class="go">↗</span></a>
+<a class="tile" href="articles/sorcery/index.html">
+<div class="tile-art"><img src="../../archive-assets/magic-technology.svg" alt="" aria-hidden="true"></div>
+<div class="tile-copy"><div class="num">VOL. X · THE ARCANE</div><h3>Sorcery</h3><p>Magic, Aether, magical disciplines, practitioners and supernatural phenomena.</p></div><span class="go">↗</span></a>
+</div>
+<div class="lower" id="records">
+<section class="panel"><div class="eyebrow">Reference collections</div><h3>Further Reading</h3><p>Additional indexes can be introduced as the archive grows.</p><div class="links"><a href="articles/cosmology-and-religion/index.html">Astrology & Pantheon</a><a href="articles/time-and-events/index.html">Calendar & Events</a><a href="articles/items-and-architecture/index.html">Artistic Renditions</a><a href="articles/languages/index.html">Languages & Scripts</a><a href="articles/organisations/index.html">Institutions & Factions</a><a href="articles/sorcery/index.html">Aether & Sorcery</a></div></section>
+<section class="panel"><div class="eyebrow">From the catalogue</div><h3>Featured Records</h3><p>Selected entries from across the setting.</p><div class="record-list"><a class="record" href="articles/nations-and-cultures/index.html">The Ilmarian Imperium <small>Nation</small></a><a class="record" href="articles/races/index.html">The Üstün <small>Race</small></a><a class="record" href="articles/sorcery/index.html">Aether <small>Sorcery</small></a><a class="record" href="articles/locations/index.html">The Three Kingdoms <small>Location</small></a></div></section>
+</div>
+<div class="quote">“Every empire leaves a record. Every age leaves its ghosts. The archive exists so that neither is forgotten.”</div>
+</section>
+<footer><span>THE STOCKTON ARCHIVES · UNIVERSE DOSSIER 001</span><span>Compiled and maintained by Lewis Stockton</span><!-- WIKI-GENERATED-CATEGORIES:START --><section class="generated-category-index"><h2>Browse all categories</h2><ul><li><a href="articles/0-tabletop-manual/index.html">0 Tabletop Manual</a></li><li><a href="articles/0-timeline/index.html">0 Timeline</a></li><li><a href="articles/cosmology-and-religion/index.html">Cosmology And Religion</a></li><li><a href="articles/items-and-architecture/index.html">Items And Architecture</a></li><li><a href="articles/languages/index.html">Languages</a></li><li><a href="articles/locations/index.html">Locations</a></li><li><a href="articles/nations-and-cultures/index.html">Nations And Cultures</a></li><li><a href="articles/organisations/index.html">Organisations</a></li><li><a href="articles/people/index.html">People</a></li><li><a href="articles/races/index.html">Races</a></li><li><a href="articles/sorcery/index.html">Sorcery</a></li><li><a href="articles/time-and-events/index.html">Time And Events</a></li></ul></section><!-- WIKI-GENERATED-CATEGORIES:END --></footer>
+</main>
+</body></html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171512">
+<title>Mortal Appetite | The Stockton Archives</title>
+<style>
+:root{--ink:#171512;--panel:#211b19;--panel2:#2b211f;--paper:#e6dcc7;--muted:#b0a28a;--brass:#a98b62;--red:#873f3b;--line:rgba(184,157,111,.3);--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -10%,rgba(105,54,49,.28),transparent 42rem),linear-gradient(#171512,#100d0c 78%);color:var(--paper);font:16px/1.65 Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}a:hover{color:#f3dfd1}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+.top{background:rgba(24,18,17,.96);border-bottom:3px double var(--brass);position:sticky;top:0;z-index:5}.topin{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;color:#e8d7c9}.brand b{color:#bd8d79;font-size:1rem;margin-right:10px}.nav{display:flex;gap:24px;color:var(--muted);font-size:.88rem}.nav a:last-child{border:1px solid var(--line);padding:7px 12px}
+.breadcrumb{padding:23px 0 0;color:#9f887d;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}.hero{padding:38px 0 44px;display:grid;grid-template-columns:1fr 330px;gap:48px;align-items:center;border-bottom:1px solid var(--line)}.kicker{color:#bd8d79;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}h1,h2,h3{font-family:"LewisStockton",Georgia,serif;font-weight:normal;letter-spacing:.015em}h1{font-size:clamp(3rem,7vw,5.6rem);line-height:.98;margin:15px 0 18px}h1 em{color:#c28c91;font-weight:normal}.lede{font-size:1.08rem;color:#c5b5a8;max-width:690px;margin:0 0 22px}.meta{display:flex;gap:10px;flex-wrap:wrap}.tag{border:1px solid var(--line);padding:5px 10px;color:#c7aa9e;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.seal{width:280px;aspect-ratio:1;border-radius:50%;padding:10px;border:3px double var(--brass);box-shadow:0 0 0 8px rgba(169,139,98,.06),0 18px 40px #090706;justify-self:center;background:#0d0b09}.seal img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}.contents{padding:42px 0 58px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}.eyebrow{color:#bd8d79;text-transform:uppercase;letter-spacing:.2em;font-size:.68rem}h2{font-size:2.25rem;line-height:1.1;margin:5px 0 0}.sub{color:var(--muted);font-size:.9rem;margin:7px 0 0}.index{color:#bd8d79;font-size:.78rem;letter-spacing:.1em}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.tile{position:relative;min-height:188px;border:1px solid var(--line);background:linear-gradient(145deg,#302321,#201716);padding:22px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:.2s}.tile:before{content:"";position:absolute;width:160px;height:160px;border:1px solid rgba(194,140,145,.13);border-radius:50%;right:-75px;top:-80px;box-shadow:0 0 0 15px rgba(194,140,145,.025),0 0 0 30px rgba(194,140,145,.02)}.tile:hover{transform:translateY(-3px);border-color:#bd8d79;background:linear-gradient(145deg,#3a2927,#241817)}.tile>*{position:relative}.tile-art{height:86px;margin:-4px -4px 14px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(194,140,145,.18)}.tile-art img{width:100%;height:100%;object-fit:contain;opacity:.88}.tile .num{color:#bd8d79;font-size:.7rem;letter-spacing:.18em}.tile h3{font-size:1.55rem;margin:12px 0 5px}.tile p{font-size:.85rem;color:#b8a69d;margin:0;max-width:400px}.tile .go{color:#c49a8c;align-self:flex-end;font-size:1.2rem}
+.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:22px}.panel{border:1px solid var(--line);background:rgba(39,29,28,.8);padding:25px}.panel h3{font-size:1.65rem;margin:0 0 8px}.panel p{color:var(--muted);font-size:.9rem;margin:0 0 16px}.links{display:grid;grid-template-columns:1fr 1fr;gap:9px}.links a{border-bottom:1px solid var(--line);padding:9px 2px;color:#d8c5b9;font-size:.88rem}.links a:after{content:" ↗";color:#bd8d79}.record-list{display:grid}.record{padding:11px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:.88rem}.record small{color:#9e897f;white-space:nowrap}.quote{margin:28px 0 0;padding:18px 22px;border-left:3px solid var(--red);background:rgba(135,62,54,.1);color:#c7b7ac;font-style:italic}footer{border-top:3px double var(--brass);padding:23px 0 35px;color:#8f7d76;font-size:.76rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@font-face{font-family:"LewisStockton";src:url("../../archive-assets/LewisFont.ttf") format("truetype");font-weight:normal;font-style:normal;font-display:swap}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:28px}.seal{width:220px;grid-row:1}.lower{grid-template-columns:1fr}}@media(max-width:540px){.wrap{width:calc(100% - 30px)}.nav{gap:12px;font-size:.75rem}.nav a:nth-child(2),.nav a:nth-child(3){display:none}.feature-grid{grid-template-columns:1fr}.tile{min-height:155px}.hero{padding-top:24px}.seal{width:190px}.links{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin"><a class="brand" href="../../index.html"><b>✦</b> The Stockton Archives</a><nav class="nav"><a href="#overview">Overview</a><a href="#index">Archive Index</a><a href="#records">The Series</a><a href="../../index.html">Main Archive ↗</a></nav></div></header>
+<main class="wrap">
+<div class="breadcrumb">The Archives&nbsp; / &nbsp;Fiction&nbsp; / &nbsp;Mortal Appetite</div>
+<section class="hero" id="overview">
+<div><div class="kicker">Horror dossier &nbsp;·&nbsp; Catalogue No. 002</div>
+<h1>Mortal<br><em>Appetite</em></h1>
+<p class="lede">A psychological horror series about appetite, identity, inheritance and the terrible things people teach themselves to call ordinary. Beneath the rituals of everyday life lies a history of violence, devotion and secrets that refuse to remain buried.</p>
+<div class="meta"><span class="tag">Psychological horror</span><span class="tag">Dark fiction</span><span class="tag">Late 1990s</span><span class="tag">Active archive</span></div></div>
+<div class="seal"><img src="../../archive-assets/mortal-appetite.webp" alt="Mortal Appetite series emblem"></div>
+</section>
+<section class="contents" id="index">
+<div class="section-head"><div><div class="eyebrow">The collected volumes</div><h2>Explore Mortal Appetite</h2><p class="sub">Browse the people, places, history and darker records connected to the series.</p></div><div class="index">SERIES ARCHIVE</div></div>
+<div class="feature-grid">
+<a class="tile" href="../../introductions/mortal-appetite.html"><div class="tile-art"><img src="../../archive-assets/characters.svg" alt="" aria-hidden="true"></div><div><div class="num">VOLUME I · THE STORY</div><h3>Reader’s Introduction</h3><p>A spoiler-light guide to the series, its premise and where to begin.</p></div><span class="go">↗</span></a>
+<a class="tile" href="articles/people/index.html"><div class="tile-art"><img src="../../archive-assets/characters.svg" alt="" aria-hidden="true"></div><div><div class="num">VOLUME II · THE PEOPLE</div><h3>Characters</h3><p>Those drawn into the story, their histories, relationships and secrets.</p></div><span class="go">↗</span></a>
+<a class="tile" href="articles/locations/index.html"><div class="tile-art"><img src="../../archive-assets/lands.svg" alt="" aria-hidden="true"></div><div><div class="num">VOLUME III · THE PLACES</div><h3>Locations</h3><p>Homes, streets, institutions and the places where the story unfolds.</p></div><span class="go">↗</span></a>
+<a class="tile" href="articles/organisations/index.html"><div class="tile-art"><img src="../../archive-assets/nations.svg" alt="" aria-hidden="true"></div><div><div class="num">VOLUME IV · THE ORDERS</div><h3>Groups & Organisations</h3><p>Concordia Mortis and the beliefs, histories and structures surrounding it.</p></div><span class="go">↗</span></a>
+</div>
+<div class="lower" id="records">
+<section class="panel"><div class="eyebrow">The central work</div><h3>An Education in Flesh</h3><p>The first novel in the Mortal Appetite series. Its story follows Chloe Harren and the unsettling influence of Arend Goorhuis, drawing together questions of identity, manipulation, memory and the inheritance of violence.</p><div class="links"><a href="../../introductions/mortal-appetite.html">Series introduction</a><a href="articles/people/index.html">Character archive</a></div></section>
+<section class="panel"><div class="eyebrow">A note on the archive</div><h3>Explore with care</h3><p>This setting contains mature horror themes, including violence, disturbing rituals, manipulation and cannibalism. Individual records may contain further content warnings.</p><div class="record-list"><div class="record"><span>Primary era</span><small>1999–2000</small></div><div class="record"><span>Genre</span><small>Psychological horror</small></div><div class="record"><span>First novel</span><small>An Education in Flesh</small></div></div></section>
+</div>
+<div class="quote">“There are appetites we inherit, appetites we learn, and appetites we spend a lifetime pretending we do not have.”</div>
+</section>
+<footer><span>THE STOCKTON ARCHIVES · HORROR DOSSIER 002</span><span>Compiled and maintained by Lewis Stockton</span></footer>
+</main>
+</body>
+</html>
