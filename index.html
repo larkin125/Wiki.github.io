@@ -828,8 +828,9 @@ h1, h2, h3, .world-card h3, .feature-panel h3 {
           </div>
           <div class="search-wrap">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m16.5 16.5 4 4"/></svg>
-            <input class="search" id="archiveSearch" type="search" placeholder="Find a setting..." aria-label="Search universes">
-            <p class="search-hint">Search the settings directory.</p>
+            <input class="search" id="archiveSearch" type="search" placeholder="Search settings, characters, places and articles..." aria-label="Search the archive">
+            <p class="search-hint">Search every setting and article across the archive.</p>
+            <div id="articleSearchResults" class="article-search-results" aria-live="polite"></div>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -952,16 +953,34 @@ h1, h2, h3, .world-card h3, .feature-panel h3 {
     const search = document.getElementById('archiveSearch');
     const cards = [...document.querySelectorAll('.world-card')];
     const noResults = document.getElementById('noResults');
+    const resultBox = document.getElementById('articleSearchResults');
+    let archiveIndex = [];
+    fetch('search-index.json').then(r => { if (!r.ok) throw new Error('Search index not found'); return r.json(); })
+      .then(data => { archiveIndex = Array.isArray(data) ? data : []; })
+      .catch(() => { resultBox.innerHTML = '<div class="article-search-empty">Article search index not found. Run build-search-index.py in your website folder.</div>'; });
+    function renderArticleResults(query) {
+      if (!query) { resultBox.classList.remove('active'); resultBox.innerHTML = ''; return; }
+      const terms = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+      const matches = archiveIndex.filter(item => {
+        const haystack = (item.title + ' ' + item.setting + ' ' + item.category + ' ' + item.path).toLocaleLowerCase();
+        return terms.every(term => haystack.includes(term));
+      }).slice(0, 40);
+      resultBox.classList.add('active');
+      if (!matches.length) { resultBox.innerHTML = '<div class="article-search-empty">No matching articles found.</div>'; return; }
+      resultBox.innerHTML = matches.map(item => `<a class="article-search-result" href="${encodeURI(item.path).replace(/#/g,'%23')}"><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.setting)} · ${escapeHTML(item.category || 'General')}</small></a>`).join('');
+    }
+    function escapeHTML(value) { return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
     search.addEventListener('input', () => {
       const query = search.value.trim().toLocaleLowerCase();
       let visible = 0;
       cards.forEach(card => {
         const match = !query || (card.dataset.search + ' ' + card.innerText).toLocaleLowerCase().includes(query);
-        card.hidden = !match;
-        if (match) visible++;
+        card.hidden = !match; if (match) visible++;
       });
       noResults.style.display = visible ? 'none' : 'block';
+      renderArticleResults(query);
     });
+    document.addEventListener('click', e => { if (!e.target.closest('.search-wrap')) resultBox.classList.remove('active'); });
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
