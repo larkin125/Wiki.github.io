@@ -40,3 +40,12 @@ body.article-page{margin:0;background:radial-gradient(ellipse at top,#3a2b23 0,#
 .imported-article h1,.imported-article h2,.imported-article h3{border-bottom:1px solid rgba(185,154,96,.2);padding-bottom:.22em}
 .imported-article .tag{display:inline-block;color:#d4b879;border:1px solid var(--line);padding:1px 7px;margin:2px;border-radius:2px;text-decoration:none;font-size:.82rem}
 @media(max-width:760px){.article-infobox{float:none;width:100%;max-width:520px;margin:0 auto 26px}.wiki-tabs .tab-note{display:none}}
+/* Global Archive Link Colours */
+a,
+a:visited {
+    color: #c9ad78;
+}
+
+a:hover {
+    color: #e4c47f;
+}
