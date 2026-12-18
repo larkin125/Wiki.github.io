@@ -9,11 +9,54 @@
 .contents{padding:42px 0 58px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}.eyebrow{color:#c5a875;text-transform:uppercase;letter-spacing:.2em;font-size:.68rem}h2{font-size:2.25rem;line-height:1.1;margin:5px 0 0}.sub{color:var(--muted);font-size:.9rem;margin:7px 0 0}.index{color:#bd8d79;font-size:.78rem;letter-spacing:.1em}.panel-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.panel{border:1px solid var(--line);background:rgba(39,33,27,.8);padding:25px;min-height:190px}.panel h3{font-size:1.65rem;margin:0 0 8px}.panel p{color:var(--muted);font-size:.92rem;margin:0 0 14px}.focus{color:#d8c5a5;border-left:3px solid var(--brass);padding:12px 16px;background:rgba(169,139,98,.07);margin-top:18px}.archive-note{border:1px solid var(--line);padding:22px 25px;margin-top:18px;background:linear-gradient(120deg,rgba(91,61,39,.18),rgba(30,25,20,.5))}.archive-note h3{font-size:1.35rem;margin:0 0 6px}.archive-note p{color:var(--muted);margin:0;font-size:.9rem}footer{border-top:3px double var(--brass);padding:23px 0 35px;color:#8f7d76;font-size:.76rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @font-face{font-family:"LewisStockton";src:url("../../archive-assets/LewisFont.ttf") format("truetype");font-weight:normal;font-style:normal;font-display:swap}
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:28px}.seal{width:220px;grid-row:1}.panel-grid{grid-template-columns:1fr}}@media(max-width:540px){.wrap{width:calc(100% - 30px)}.nav{gap:12px;font-size:.75rem}.nav a:nth-child(2),.nav a:nth-child(3){display:none}.hero{padding-top:24px}.seal{width:190px}}
+
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.category-card{min-height:218px;display:flex;flex-direction:column;align-items:flex-start;padding:24px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(48,39,31,.94),rgba(29,25,21,.96));transition:border-color .2s ease,transform .2s ease,background .2s ease;position:relative;overflow:hidden}
+.category-card:hover{border-color:rgba(197,168,117,.8);background:linear-gradient(145deg,rgba(58,46,35,.98),rgba(34,28,23,.98));transform:translateY(-3px);color:var(--paper)}
+.category-icon{width:58px;height:58px;border:1px solid rgba(197,168,117,.55);border-radius:50%;display:grid;place-items:center;color:#c5a875;background:radial-gradient(circle,rgba(197,168,117,.14),rgba(15,12,10,.45));box-shadow:inset 0 0 18px rgba(197,168,117,.08),0 5px 18px rgba(0,0,0,.25);margin-bottom:18px}
+.category-icon svg{width:29px;height:29px;display:block}
+.category-card .eyebrow{font-size:.62rem;margin-bottom:5px}
+.category-card h3{font-size:1.55rem;margin:0 0 7px}
+.category-card p{color:var(--muted);font-size:.88rem;line-height:1.55;margin:0 0 18px}
+.category-link{margin-top:auto;color:#c5a875;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(197,168,117,.35);padding-bottom:4px}
+.category-card:hover .category-link{color:#f0d9ad;border-color:#c5a875}
+@media(max-width:800px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.category-grid{grid-template-columns:1fr}.category-card{min-height:190px}}
+
 </style></head><body>
 <header class="top"><div class="wrap topin"><a class="brand" href="../../index.html"><b>✦</b> The Stockton Archives</a><nav class="nav"><a href="#overview">Overview</a><a href="#archive">Archive</a><a href="#records">About</a><a href="../../index.html">Main Archive ↗</a></nav></div></header>
 <main class="wrap"><div class="breadcrumb">The Archives&nbsp; / &nbsp;Settings&nbsp; / &nbsp;Citadel of Darkness</div>
 <section class="hero" id="overview"><div><div class="kicker">Dark fantasy dossier &nbsp;·&nbsp; Setting dossier</div><h1>Citadel of Darkness</h1><p class="lede">A dark, introspective story centred on William Blake, a writer caught in Limbo, and the struggle to find a way through a reality shaped by memory, imagination and despair. Its wider archive follows the people and places connected to the novel and its continuation.</p><div class="meta"><span class="tag">Dark fantasy</span><span class="tag">Psychological horror</span><span class="tag">Setting archive</span></div></div><div class="seal"><img src="../../archive-assets/citadel-of-darkness.webp" alt="Citadel of Darkness emblem"></div></section>
 <section class="contents" id="archive"><div class="section-head"><div><div class="eyebrow">The collected records</div><h2>Explore Citadel of Darkness</h2><p class="sub">The setting's archive, gathered in one place.</p></div><div class="index">SETTING ARCHIVE</div></div>
-<div class="panel-grid"><section class="panel"><div class="eyebrow">Setting overview</div><h3>A dark fantasy novel and setting</h3><p>A dark, introspective story centred on William Blake, a writer caught in Limbo, and the struggle to find a way through a reality shaped by memory, imagination and despair. Its wider archive follows the people and places connected to the novel and its continuation.</p><div class="focus">William Blake, Rebecca, Emma, Limbo and the world beyond</div></section><section class="panel" id="records"><div class="eyebrow">Archive scope</div><h3>Records & reference</h3><p>As material is imported, the setting's article folders and category indexes will form the browsable catalogue. This page remains the setting's permanent landing page.</p><p>Use the main archive to return to the complete collection of settings.</p></section></div>
+
+<div class="category-grid">
+
+  <a class="category-card" href="articles/locations/index.html">
+    <div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+    <div class="eyebrow">02 · Archive category</div><h3>Locations</h3>
+    <p>Towns, buildings, landmarks and other places connected to the story.</p>
+    <span class="category-link">Explore records →</span>
+  </a>
+  <a class="category-card" href="articles/objects-of-power/index.html">
+    <div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 19 6v7c0 4.5-3 7.2-7 9-4-1.8-7-4.5-7-9V6l7-4Z"/><path d="m12 7 1.4 3.1 3.1 1.4-3.1 1.4L12 16l-1.4-3.1L7.5 11.5l3.1-1.4L12 7Z"/></svg></div>
+    <div class="eyebrow">03 · Archive category</div><h3>Objects of Power</h3>
+    <p>Unusual artefacts and objects with significance, influence or extraordinary properties.</p>
+    <span class="category-link">Explore records →</span>
+  </a>
+  <a class="category-card" href="articles/people/index.html">
+    <div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 2.7-5.5 6.5-5.5s6 2 6.5 5.5M16 5.5a3 3 0 0 1 0 5.8M17 15c2.5.4 4 2 4.5 4.5"/></svg></div>
+    <div class="eyebrow">04 · Archive category</div><h3>People</h3>
+    <p>Character profiles and the individuals whose lives intersect with the story.</p>
+    <span class="category-link">Explore records →</span>
+  </a>
+  <a class="category-card" href="articles/stories/index.html">
+    <div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5h11a3 3 0 0 1 3 3V21H7a3 3 0 0 1-3-3V3.5Z"/><path d="M7 3.5V18a3 3 0 0 0 3 3M9 8h5M9 12h5"/></svg></div>
+    <div class="eyebrow">05 · Archive category</div><h3>Stories</h3>
+    <p>Stories, narrative records and written accounts from across Citadel of Darkness.</p>
+    <span class="category-link">Explore records →</span>
+  </a>
+</div>
+<div class="archive-note" id="records"><h3>A living archive</h3><p>This dossier is designed to stand independently. Its articles, categories and subcategories are maintained separately by the archive importer, while this setting page remains a stable introduction to the world.</p></div>
+</section><section class="panel" id="records"><div class="eyebrow">Archive scope</div><h3>Records & reference</h3><p>As material is imported, the setting's article folders and category indexes will form the browsable catalogue. This page remains the setting's permanent landing page.</p><p>Use the main archive to return to the complete collection of settings.</p></section></div>
 <div class="archive-note"><h3>A living archive</h3><p>This dossier is designed to stand independently. Its articles, categories and subcategories are maintained separately by the archive importer, while this setting page remains a stable introduction to the world.</p></div></section>
 <footer><span>THE STOCKTON ARCHIVES · CITADEL OF DARKNESS</span><span>Compiled and maintained by Lewis Stockton</span><!-- WIKI-GENERATED-CATEGORIES:START --><section class="generated-category-index"><h2>Browse all categories</h2><ul><li><a href="articles/locations/index.html">Locations</a></li><li><a href="articles/objects-of-power/index.html">Objects Of Power</a></li><li><a href="articles/people/index.html">People</a></li><li><a href="articles/stories/index.html">Stories</a></li></ul></section><!-- WIKI-GENERATED-CATEGORIES:END --></footer></main></body></html>

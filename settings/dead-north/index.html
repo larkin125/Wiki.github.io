@@ -9,11 +9,56 @@
 .contents{padding:42px 0 58px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}.eyebrow{color:#c5a875;text-transform:uppercase;letter-spacing:.2em;font-size:.68rem}h2{font-size:2.25rem;line-height:1.1;margin:5px 0 0}.sub{color:var(--muted);font-size:.9rem;margin:7px 0 0}.index{color:#bd8d79;font-size:.78rem;letter-spacing:.1em}.panel-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.panel{border:1px solid var(--line);background:rgba(39,33,27,.8);padding:25px;min-height:190px}.panel h3{font-size:1.65rem;margin:0 0 8px}.panel p{color:var(--muted);font-size:.92rem;margin:0 0 14px}.focus{color:#d8c5a5;border-left:3px solid var(--brass);padding:12px 16px;background:rgba(169,139,98,.07);margin-top:18px}.archive-note{border:1px solid var(--line);padding:22px 25px;margin-top:18px;background:linear-gradient(120deg,rgba(91,61,39,.18),rgba(30,25,20,.5))}.archive-note h3{font-size:1.35rem;margin:0 0 6px}.archive-note p{color:var(--muted);margin:0;font-size:.9rem}footer{border-top:3px double var(--brass);padding:23px 0 35px;color:#8f7d76;font-size:.76rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @font-face{font-family:"LewisStockton";src:url("../../archive-assets/LewisFont.ttf") format("truetype");font-weight:normal;font-style:normal;font-display:swap}
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:28px}.seal{width:220px;grid-row:1}.panel-grid{grid-template-columns:1fr}}@media(max-width:540px){.wrap{width:calc(100% - 30px)}.nav{gap:12px;font-size:.75rem}.nav a:nth-child(2),.nav a:nth-child(3){display:none}.hero{padding-top:24px}.seal{width:190px}}
+
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.category-card{min-height:218px;display:flex;flex-direction:column;align-items:flex-start;padding:24px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(48,39,31,.94),rgba(29,25,21,.96));transition:border-color .2s ease,transform .2s ease,background .2s ease;position:relative;overflow:hidden}
+.category-card:hover{border-color:rgba(197,168,117,.8);background:linear-gradient(145deg,rgba(58,46,35,.98),rgba(34,28,23,.98));transform:translateY(-3px);color:var(--paper)}
+.category-icon{width:58px;height:58px;border:1px solid rgba(197,168,117,.55);border-radius:50%;display:grid;place-items:center;color:#c5a875;background:radial-gradient(circle,rgba(197,168,117,.14),rgba(15,12,10,.45));box-shadow:inset 0 0 18px rgba(197,168,117,.08),0 5px 18px rgba(0,0,0,.25);margin-bottom:18px}
+.category-icon svg{width:29px;height:29px;display:block}
+.category-card .eyebrow{font-size:.62rem;margin-bottom:5px}
+.category-card h3{font-size:1.55rem;margin:0 0 7px}
+.category-card p{color:var(--muted);font-size:.88rem;line-height:1.55;margin:0 0 18px}
+.category-link{margin-top:auto;color:#c5a875;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(197,168,117,.35);padding-bottom:4px}
+.category-card:hover .category-link{color:#f0d9ad;border-color:#c5a875}
+@media(max-width:800px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.category-grid{grid-template-columns:1fr}.category-card{min-height:190px}}
+
 </style></head><body>
 <header class="top"><div class="wrap topin"><a class="brand" href="../../index.html"><b>✦</b> The Stockton Archives</a><nav class="nav"><a href="#overview">Overview</a><a href="#archive">Archive</a><a href="#records">About</a><a href="../../index.html">Main Archive ↗</a></nav></div></header>
 <main class="wrap"><div class="breadcrumb">The Archives&nbsp; / &nbsp;Settings&nbsp; / &nbsp;Dead North</div>
 <section class="hero" id="overview"><div><div class="kicker">Northern horror dossier &nbsp;·&nbsp; Setting dossier</div><h1>Dead North</h1><p class="lede">A cold, unsettling horror setting associated with Dr Violet Quinn. The archive gathers its characters, locations and stories beneath a northern atmosphere of isolation, uncertainty and dread.</p><div class="meta"><span class="tag">Horror</span><span class="tag">Northern gothic</span><span class="tag">Setting archive</span></div></div><div class="seal"><img src="../../archive-assets/dead-north.webp" alt="Dead North emblem"></div></section>
 <section class="contents" id="archive"><div class="section-head"><div><div class="eyebrow">The collected records</div><h2>Explore Dead North</h2><p class="sub">The setting's archive, gathered in one place.</p></div><div class="index">SETTING ARCHIVE</div></div>
-<div class="panel-grid"><section class="panel"><div class="eyebrow">Setting overview</div><h3>A northern horror setting</h3><p>A cold, unsettling horror setting associated with Dr Violet Quinn. The archive gathers its characters, locations and stories beneath a northern atmosphere of isolation, uncertainty and dread.</p><div class="focus">Dr Violet Quinn and a world of northern horror</div></section><section class="panel" id="records"><div class="eyebrow">Archive scope</div><h3>Records & reference</h3><p>As material is imported, the setting's article folders and category indexes will form the browsable catalogue. This page remains the setting's permanent landing page.</p><p>Use the main archive to return to the complete collection of settings.</p></section></div>
+<div class="category-grid">
+  <a class="category-card" href="articles/1-logs/index.html">
+    <div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v5h4M8 12h8M8 16h8"/></svg></div>
+    <div class="eyebrow">01 · Archive category</div><h3>1. LOGS</h3>
+    <p>A record of logs, reports and documented entries.</p><span class="category-link">Explore records →</span>
+  </a>
+  <a class="category-card" href="articles/anomalies/index.html">
+    <div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></svg></div>
+    <div class="eyebrow">02 · Archive category</div><h3>Anomalies</h3>
+    <p>Unusual phenomena, unexplained occurrences and irregularities.</p><span class="category-link">Explore records →</span>
+  </a>
+  <a class="category-card" href="articles/locations/index.html">
+    <div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+    <div class="eyebrow">03 · Archive category</div><h3>Locations</h3>
+    <p>Stations, settlements and places across the northern setting.</p><span class="category-link">Explore records →</span>
+  </a>
+  <a class="category-card" href="articles/organisations/index.html">
+    <div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M8 10h.01M16 10h.01"/></svg></div>
+    <div class="eyebrow">04 · Archive category</div><h3>Organisations</h3>
+    <p>Groups, institutions and organisations connected to Dead North.</p><span class="category-link">Explore records →</span>
+  </a>
+  <a class="category-card" href="articles/people/index.html">
+    <div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 2.7-5.5 6.5-5.5s6 2 6.5 5.5M16 5.5a3 3 0 0 1 0 5.8M17 15c2.5.4 4 2 4.5 4.5"/></svg></div>
+    <div class="eyebrow">05 · Archive category</div><h3>People</h3>
+    <p>Profiles of the people caught up in the events of Dead North.</p><span class="category-link">Explore records →</span>
+  </a>
+  <a class="category-card" href="articles/vehicles/index.html">
+    <div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 1.5-5h11L19 11M3 11h18l1 7H2l1-7Z"/><circle cx="6.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/><path d="M6 14h.01M18 14h.01"/></svg></div>
+    <div class="eyebrow">06 · Archive category</div><h3>Vehicles</h3>
+    <p>Vehicles and transport used throughout the setting.</p><span class="category-link">Explore records →</span>
+  </a>
+</div>
 <div class="archive-note"><h3>A living archive</h3><p>This dossier is designed to stand independently. Its articles, categories and subcategories are maintained separately by the archive importer, while this setting page remains a stable introduction to the world.</p></div></section>
 <footer><span>THE STOCKTON ARCHIVES · DEAD NORTH</span><span>Compiled and maintained by Lewis Stockton</span><!-- WIKI-GENERATED-CATEGORIES:START --><section class="generated-category-index"><h2>Browse all categories</h2><ul><li><a href="articles/locations/index.html">Locations</a></li><li><a href="articles/organisations/index.html">Organisations</a></li><li><a href="articles/people/index.html">People</a></li><li><a href="articles/vehicles/index.html">Vehicles</a></li></ul></section><!-- WIKI-GENERATED-CATEGORIES:END --></footer></main></body></html>

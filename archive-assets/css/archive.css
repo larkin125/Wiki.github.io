@@ -49,3 +49,52 @@ a:visited {
 a:hover {
     color: #e4c47f;
 }
+
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 210px;
+    padding: 25px;
+    border: 1px solid var(--line);
+    background: rgba(39,33,27,.8);
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.category-card:hover {
+    background: rgba(65,49,35,.85);
+    border-color: var(--brass);
+    color: var(--paper);
+    transform: translateY(-3px);
+}
+
+.category-card h3 {
+    font-size: 1.65rem;
+    margin: 12px 0 8px;
+}
+
+.category-card p {
+    color: var(--muted);
+    font-size: .92rem;
+    margin: 0 0 20px;
+}
+
+.category-link {
+    margin-top: auto;
+    color: #c5a875;
+    font-size: .78rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+@media(max-width:800px) {
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+}

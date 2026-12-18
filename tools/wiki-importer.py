@@ -160,7 +160,7 @@ def write_category_pages(site, setting, tree):
             entries=''.join(f'<li><a href="{html.escape(x.name)}">{html.escape(x.stem.replace("-", " ").title())}</a></li>' for x in child_articles)
             ccontent=f'<p class="article-lede">Browse the {html.escape(child)} collection.</p><h2>Articles</h2><ul>{entries or "<li>Articles imported into this section will appear here.</li>"}</ul>'
             css=Path(__cfile__).parent if False else None
-            css_href=Path(__import__('os').path.relpath(site/'archive-assets/css/archive.css', cdir)).as_posix()
+            css_href=Path(__import__('os').path.relpath(site/'archive-assets/archive.css', cdir)).as_posix()
             back=Path(__import__('os').path.relpath(setting_root/'index.html', cdir)).as_posix()
             (cdir/'index.html').write_text(page_shell(child, f'{html.escape(parent)} / {html.escape(child)}', ccontent, css_href, back, label), encoding='utf-8')
             rel=Path(slugify(child))/'index.html'
@@ -170,7 +170,7 @@ def write_category_pages(site, setting, tree):
         content='<p class="article-lede">Browse this section of the archive.</p>'
         if children: content+='<h2>Subcategories</h2><ul>'+''.join(links)+'</ul>'
         content+='<h2>Articles</h2><ul>'+ (direct_links or '<li>Imported articles will appear here.</li>')+'</ul>'
-        css_href=Path(__import__('os').path.relpath(site/'archive-assets/css/archive.css', pdir)).as_posix()
+        css_href=Path(__import__('os').path.relpath(site/'archive-assets/archive.css', pdir)).as_posix()
         back=Path(__import__('os').path.relpath(setting_root/'index.html', pdir)).as_posix()
         (pdir/'index.html').write_text(page_shell(parent, parent, content, css_href, back, label), encoding='utf-8')
 
@@ -232,7 +232,7 @@ def wrap(src, site, setting, parent, child, destination, link_targets=None):
     infobox=rewrite_internal_links(infobox, destination, link_targets or {}) if infobox else ''
     label=html.escape(SETTINGS[setting])
     rel=lambda p: Path(__import__('os').path.relpath(p, destination.parent)).as_posix()
-    css=rel(site/'archive-assets/css/archive.css'); setting_link=rel(site/'settings'/setting/'index.html'); home=rel(site/'index.html')
+    css=rel(site/'archive-assets/archive.css'); setting_link=rel(site/'settings'/setting/'index.html'); home=rel(site/'index.html')
     crumb=html.escape(parent)+(f' / {html.escape(child)}' if child else '')
     infobox_html=f'<aside class="article-infobox" aria-label="Article information"><div class="infobox-heading">{title_text} · Information</div><div class="infobox-body">{infobox}</div></aside>' if infobox else ''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | {label}</title><link rel="stylesheet" href="{css}"></head><body class="article-page"><header class="archive-header"><a class="archive-brand" href="{setting_link}">{label} <span>— The Archive</span></a><nav><a href="{setting_link}">Setting</a><a href="{home}">Main Index</a></nav></header><main class="article-shell"><p class="breadcrumb"><a href="{home}">Archive</a> / <a href="{setting_link}">{label}</a> / {crumb} / {title}</p><div class="wiki-tabs" role="tablist"><a class="active" href="#article" aria-current="page">Article</a><a href="#discussion" onclick="return false" aria-disabled="true" title="Discussion is not enabled on this static archive">Discussion</a><span class="tab-spacer"></span><span class="tab-note">Archive entry</span></div><article class="article-content" id="article"><h1 class="archive-title">{title}</h1><div class="article-layout">{infobox_html}<div class="imported-article">{content}</div></div></article><footer class="article-footer"><a href="{setting_link}">Return to {label}</a></footer></main></body></html>'''
@@ -347,7 +347,7 @@ def write_nested_category_indexes(site, setting, category_paths):
         content='<p class="article-lede">Browse this section of the archive.</p>'
         if child_dirs: content+='<h2>Subcategories</h2><ul>'+sublinks+'</ul>'
         content+='<h2>Articles</h2><ul>'+(links or '<li>No articles in this section yet.</li>')+'</ul>'
-        css=Path(os.path.relpath(site/"archive-assets/css/archive.css",folder)).as_posix()
+        css=Path(os.path.relpath(site/"archive-assets/archive.css",folder)).as_posix()
         back=Path(os.path.relpath(setting_root/"index.html",folder)).as_posix()
         crumb=" / ".join(html.escape(x) for x in rel_parts)
         (folder/"index.html").write_text(page_shell(rel_parts[-1],crumb,content,css,back,label),encoding="utf-8")
@@ -356,88 +356,215 @@ def write_nested_category_indexes(site, setting, category_paths):
     section='<section class="generated-category-index"><h2>Browse all categories</h2><ul>'+items+'</ul></section>'
     inject_generated_section(setting_root/"index.html","WIKI-GENERATED-CATEGORIES",section)
 
+
 def run_import_all(src, site, mode="refresh", attachments_dir=None):
-    """Synchronise the website's importer-managed articles to the full Obsidian export."""
+    """Synchronise importer-owned wiki output to the selected Obsidian export.
+
+    Only files recorded in the importer manifest are eligible for removal.
+    User-maintained setting pages, the main index, CSS, icons and other assets
+    are never deleted by this synchroniser.
+    """
+    src, site = Path(src).resolve(), Path(site).resolve()
     if not src.is_dir() or not site.is_dir():
         raise RuntimeError("Choose an export folder and an existing website folder.")
-    discovered=discover_export_articles(src)
+    discovered = discover_export_articles(src)
     if not discovered:
         raise RuntimeError("No articles found under 0.-worlds,-verses-&-settings. Select either the full export root or that settings folder.")
-    source_root=src.resolve(); plans=[]; unmapped=[]; category_paths={}; setting_keys=set()
-    aliases={slugify(k):k for k in SETTINGS}
-    aliases["fera-world"]="world-of-fera"
-    for source,parts in discovered:
-        setting_folder=parts[0]
-        setting=aliases.get(slugify(setting_folder),slugify(setting_folder))
-        label=SETTINGS.get(setting,setting_folder.replace('-', ' ').replace('_',' ').title())
-        if setting not in SETTINGS: SETTINGS[setting]=label
-        setting_keys.add(setting)
-        folders=list(parts[1:-1])
+
+    source_root = src
+    aliases = {slugify(k): k for k in SETTINGS}
+    aliases["fera-world"] = "world-of-fera"
+    plans, unmapped, category_paths = [], [], {}
+    for source, parts in discovered:
+        setting_folder = parts[0]
+        setting = aliases.get(slugify(setting_folder), slugify(setting_folder))
+        label = SETTINGS.get(setting, setting_folder.replace("-", " ").replace("_", " ").title())
+        if setting not in SETTINGS:
+            SETTINGS[setting] = label
+        folders = list(parts[1:-1])
         if not folders:
-            unmapped.append(str(source)); continue
-        destination_dir=site/'settings'/setting/'articles'/Path(*(slugify(x) for x in folders))
-        destination=destination_dir/(slugify(source.stem)+'.html')
-        category_paths.setdefault(setting,set()).add(tuple(folders))
-        plans.append((source,setting,folders,destination))
+            unmapped.append(str(source))
+            continue
+        destination_dir = site / "settings" / setting / "articles" / Path(*(slugify(x) for x in folders))
+        destination = destination_dir / (slugify(source.stem) + ".html")
+        category_paths.setdefault(setting, set()).add(tuple(folders))
+        plans.append((source, setting, folders, destination))
     if not plans:
         raise RuntimeError("No article files were found inside recognised setting folders.")
 
-    stamp=datetime.now().strftime('%Y%m%d-%H%M%S')
-    backup_root=site/'backups'/stamp
-    manifest_path=site/MANIFEST
-    try: manifest=json.loads(manifest_path.read_text(encoding='utf-8'))
-    except Exception: manifest={}
-    if not isinstance(manifest,dict): manifest={}
-    previous_managed={str(Path(k)) for k in manifest if isinstance(k,str)}
-    new_managed=set()
-    report={'timestamp':stamp,'operation':'full-refresh','scope':'all settings and nested categories',
-            'created':[],'updated':[],'deleted':[],'skipped':[],'backups':[],
-            'unmapped':unmapped,'assets_copied':[],'missing_links':{},'settings':{}}
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    backup_root = site / "backups" / stamp
+    manifest_path = site / MANIFEST
+    try:
+        old_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except Exception:
+        old_manifest = {}
+    if not isinstance(old_manifest, dict):
+        old_manifest = {}
 
-    # Build setting-local link maps before writing any page.
-    maps={}
-    for source,setting,folders,dest in plans:
-        maps.setdefault(setting,{}).setdefault(slugify(source.stem),[]).append(dest)
-    maps={k:{n:v[0] for n,v in d.items() if len({str(x.resolve()) for x in v})==1} for k,d in maps.items()}
+    # New manifest tracks generated articles, indexes and copied attachments
+    # separately so stale output can be removed safely on the next refresh.
+    old_managed = set()
+    for section in ("articles", "indexes", "attachments"):
+        values = old_manifest.get(section, {})
+        if isinstance(values, dict):
+            old_managed.update(values.keys())
+    # Migrate older manifests, whose root keys were article paths.
+    if not old_managed:
+        old_managed.update(k for k, v in old_manifest.items()
+                           if isinstance(k, str) and k.endswith(".html") and isinstance(v, dict))
 
-    next_manifest={}
-    for source,setting,folders,destination in plans:
-        rel=destination.relative_to(site).as_posix(); new_managed.add(rel)
+    report = {
+        "timestamp": stamp, "operation": "full-refresh",
+        "scope": "all settings and nested categories",
+        "created": [], "updated": [], "deleted": [], "skipped": [],
+        "backups": [], "unmapped": unmapped, "assets_copied": [],
+        "assets_deleted": [], "settings": {}
+    }
+    maps = {}
+    for source, setting, folders, dest in plans:
+        maps.setdefault(setting, {}).setdefault(slugify(source.stem), []).append(dest)
+    maps = {k: {n: v[0] for n, v in d.items()
+                if len({str(x.resolve()) for x in v}) == 1} for k, d in maps.items()}
+
+    next_articles = {}
+    for source, setting, folders, destination in plans:
+        rel = destination.relative_to(site).as_posix()
+        next_articles[rel] = {
+            "source": str(source.relative_to(source_root)),
+            "sha256": sha(source), "setting": setting,
+            "category": "/".join(folders),
+            "imported_at": datetime.now().isoformat(timespec="seconds")
+        }
+        destination.parent.mkdir(parents=True, exist_ok=True)
         if destination.exists():
-            backup=backup_root/destination.relative_to(site); backup.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copy2(destination,backup); report['backups'].append(str(backup)); report['updated'].append(str(destination))
+            backup = backup_root / destination.relative_to(site)
+            backup.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(destination, backup)
+            report["backups"].append(str(backup))
+            report["updated"].append(str(destination))
         else:
-            report['created'].append(str(destination))
-        destination.parent.mkdir(parents=True,exist_ok=True)
-        # Preserve the full hierarchy in the breadcrumb, not merely the first two levels.
-        parent=' / '.join(folders)
-        destination.write_text(wrap(source,site,setting,parent,None,destination,maps.get(setting,{})),encoding='utf-8')
-        next_manifest[rel]={'source':str(source.relative_to(source_root)),'sha256':sha(source),
-                            'setting':setting,'category':'/'.join(folders),'imported_at':datetime.now().isoformat(timespec='seconds')}
-        report['settings'][setting]=report['settings'].get(setting,0)+1
+            report["created"].append(str(destination))
+        parent = " / ".join(folders)
+        destination.write_text(
+            wrap(source, site, setting, parent, None, destination, maps.get(setting, {})),
+            encoding="utf-8"
+        )
+        report["settings"][setting] = report["settings"].get(setting, 0) + 1
 
-    # Delete only paths previously recorded as importer-managed. Every deletion is backed up.
-    for old_rel in sorted(previous_managed-new_managed):
-        old_path=(site/old_rel).resolve()
-        try: old_path.relative_to(site.resolve())
-        except ValueError: continue
-        if old_path.is_file() and old_path.suffix.lower()=='.html':
-            backup=backup_root/old_path.relative_to(site); backup.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copy2(old_path,backup); report['backups'].append(str(backup))
-            old_path.unlink(); report['deleted'].append(str(old_path))
+    # Build category indexes and track every generated index file for later cleanup.
+    next_indexes = {}
+    for setting, paths in category_paths.items():
+        base = site / "settings" / setting / "articles"
+        all_paths = set()
+        for parts in paths:
+            for n in range(1, len(parts) + 1):
+                all_paths.add(tuple(parts[:n]))
+        for rel_parts in sorted(all_paths, key=lambda x: (len(x), tuple(y.casefold() for y in x)), reverse=True):
+            folder = base.joinpath(*(slugify(x) for x in rel_parts))
+            folder.mkdir(parents=True, exist_ok=True)
+            child_dirs = sorted(
+                (x for x in folder.iterdir() if x.is_dir() and (x / "index.html").exists()),
+                key=lambda x: x.name.casefold()
+            )
+            articles = sorted(
+                (x for x in folder.glob("*.html") if x.name.lower() != "index.html"),
+                key=lambda x: x.stem.casefold()
+            )
+            sublinks = "".join(
+                f'<li><a href="{html.escape(x.name)}/index.html">{html.escape(x.name.replace("-", " ").title())}</a></li>'
+                for x in child_dirs
+            )
+            links = "".join(
+                f'<li><a href="{html.escape(x.name)}">{html.escape(x.stem.replace("-", " ").title())}</a></li>'
+                for x in articles
+            )
+            content = '<p class="article-lede">Browse this section of the archive.</p>'
+            if child_dirs:
+                content += '<h2>Subcategories</h2><ul>' + sublinks + '</ul>'
+            content += '<h2>Articles</h2><ul>' + (links or '<li>No articles in this section yet.</li>') + '</ul>'
+            css = Path(os.path.relpath(site / "archive-assets" / "archive.css", folder)).as_posix()
+            back = Path(os.path.relpath(site / "settings" / setting / "index.html", folder)).as_posix()
+            crumb = " / ".join(html.escape(x) for x in rel_parts)
+            index_file = folder / "index.html"
+            index_file.write_text(page_shell(rel_parts[-1], crumb, content, css, back, SETTINGS[setting]), encoding="utf-8")
+            next_indexes[index_file.relative_to(site).as_posix()] = {"setting": setting, "category": "/".join(rel_parts)}
 
-    copied=set(); source_attachments=Path(attachments_dir) if attachments_dir else None
-    if source_attachments and source_attachments.is_dir():
-        shared=site/'archive-assets'/'1.-attachments'
-        for asset in source_attachments.rglob('*'):
-            if asset.is_file() and not any(x in SKIP for x in asset.parts):
-                target=shared/asset.relative_to(source_attachments); target.parent.mkdir(parents=True,exist_ok=True)
-                if not target.exists() or sha(target)!=sha(asset): shutil.copy2(asset,target); copied.add(str(target))
-    report['assets_copied']=sorted(copied)
-    manifest_path.write_text(json.dumps(next_manifest,indent=2,ensure_ascii=False),encoding='utf-8')
-    for setting,paths in category_paths.items(): write_nested_category_indexes(site,setting,paths)
-    reports=site/'import-reports'; reports.mkdir(exist_ok=True)
-    (reports/('import-refresh-'+stamp+'.json')).write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf-8')
+    # Refresh setting-page generated category list without replacing custom page content.
+    for setting in category_paths:
+        setting_root = site / "settings" / setting
+        base = setting_root / "articles"
+        top_dirs = sorted(
+            (x for x in base.iterdir() if x.is_dir() and (x / "index.html").exists()),
+            key=lambda x: x.name.casefold()
+        ) if base.exists() else []
+        items = "".join(
+            f'<li><a href="articles/{html.escape(x.name)}/index.html">{html.escape(x.name.replace("-", " ").title())}</a></li>'
+            for x in top_dirs
+        )
+        section = '<section class="generated-category-index"><h2>Browse all categories</h2><ul>' + items + '</ul></section>'
+        inject_generated_section(setting_root / "index.html", "WIKI-GENERATED-CATEGORIES", section)
+
+    # Copy the shared attachment tree and track exactly which files this importer owns.
+    next_attachments = {}
+    source_attachments = Path(attachments_dir).resolve() if attachments_dir else None
+    if source_attachments:
+        if not source_attachments.is_dir():
+            raise RuntimeError("The selected attachments folder does not exist.")
+        shared = site / "archive-assets" / "1.-attachments"
+        for asset in source_attachments.rglob("*"):
+            if not asset.is_file() or any(x in SKIP for x in asset.parts):
+                continue
+            target = shared / asset.relative_to(source_attachments)
+            rel = target.relative_to(site).as_posix()
+            next_attachments[rel] = {"source": str(asset), "sha256": sha(asset)}
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if not target.exists() or sha(target) != sha(asset):
+                if target.exists():
+                    backup = backup_root / target.relative_to(site)
+                    backup.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(target, backup)
+                    report["backups"].append(str(backup))
+                shutil.copy2(asset, target)
+                report["assets_copied"].append(str(target))
+
+    # Remove stale files only when the previous manifest explicitly owned them.
+    next_managed = set(next_articles) | set(next_indexes) | set(next_attachments)
+    for old_rel in sorted(old_managed - next_managed):
+        old_path = (site / old_rel).resolve()
+        try:
+            old_path.relative_to(site)
+        except ValueError:
+            continue
+        if old_path.is_file():
+            backup = backup_root / old_path.relative_to(site)
+            backup.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(old_path, backup)
+            report["backups"].append(str(backup))
+            old_path.unlink()
+            report["deleted"].append(str(old_path))
+            if old_rel in old_manifest.get("attachments", {}):
+                report["assets_deleted"].append(str(old_path))
+
+    # Remove empty directories under article output only; never touch setting roots.
+    for setting in category_paths:
+        articles_root = site / "settings" / setting / "articles"
+        if articles_root.exists():
+            for folder in sorted((p for p in articles_root.rglob("*") if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
+                try:
+                    folder.rmdir()
+                except OSError:
+                    pass
+
+    manifest = {
+        "version": 2, "last_sync": stamp,
+        "articles": next_articles, "indexes": next_indexes,
+        "attachments": next_attachments
+    }
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
+    reports = site / "import-reports"
+    reports.mkdir(exist_ok=True)
+    (reports / ("import-refresh-" + stamp + ".json")).write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     return report
 
 
@@ -465,7 +592,7 @@ class App:
         self.pathrow(box,"Attachments folder (optional)",self.attachments,self.pick_attachments)
         self.pathrow(box,"Website folder (contains index.html)",self.site,self.pick_site)
         ttk.Label(box,text="Refresh behaviour",style="Title.TLabel").pack(anchor="w",pady=(16,6))
-        ttk.Label(box,text="• Adds new articles and updates existing articles\n• Deletes previously imported articles that are no longer in the export\n• Preserves custom setting landing pages and unrelated website files\n• Backs up every replaced or deleted article before changing it\n• Rebuilds category indexes from the export's folder hierarchy\n• Writes a JSON report to import-reports",justify="left",wraplength=820).pack(anchor="w",pady=(0,14))
+        ttk.Label(box,text="• Adds new articles and updates existing articles\n• Deletes only importer-managed articles, category indexes and synced attachments missing from the export\n• Preserves the main index, custom setting landing pages, archive CSS, icons and all unrelated website files\n• Backs up every replaced or deleted article before changing it\n• Rebuilds category indexes from the export's folder hierarchy\n• Writes a JSON report to import-reports",justify="left",wraplength=820).pack(anchor="w",pady=(0,14))
         buttons=ttk.Frame(box); buttons.pack(fill="x",pady=(0,12))
         ttk.Button(buttons,text="FULL REFRESH IMPORT",command=self.run_refresh).pack(side="left")
         ttk.Button(buttons,text="Rollback from backup…",command=self.undo).pack(side="left",padx=10)
