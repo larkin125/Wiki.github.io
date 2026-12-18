@@ -1,35 +1,178 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171512"><title>Mortal Appetite | Setting Introduction</title>
-<style>
-@font-face{font-family:"LewisStockton";src:url("../archive-assets/LewisFont.ttf") format("truetype");font-display:swap}
-*{box-sizing:border-box}body{margin:0;background:#171512;color:#e6dcc7;font-family:Georgia,"Times New Roman",serif;line-height:1.75;background-image:radial-gradient(ellipse at 50% 0,rgba(105,76,48,.2),transparent 38rem)}
-a{color:#c5a875;text-decoration:none}a:hover{text-decoration:underline}
-main{width:min(900px,calc(100% - 40px));margin:0 auto;padding:42px 0 80px}
-nav{border-bottom:3px double #806844;padding:18px max(20px,calc((100% - 900px)/2));background:#181511;color:#c5a875;font-size:.8rem;letter-spacing:.08em}
-.kicker{color:#b18d5d;text-transform:uppercase;letter-spacing:.22em;font-size:.68rem}
-h1,h2,h3{font-family:"LewisStockton",Georgia,serif;font-weight:400;line-height:1.2}
-h1{font-size:clamp(2.5rem,7vw,4.6rem);margin:10px 0;color:#eadcc1}
-.lead{font-size:1.08rem;color:#b9aa91;max-width:700px}
-.rule{border:0;border-top:1px solid rgba(184,157,111,.3);margin:34px 0}
-.panel{border:1px solid #806844;background:rgba(48,36,25,.48);padding:24px 27px;margin:16px 0}
-h2{font-size:1.65rem;margin:0 0 8px;color:#d9c7a6}
-p{margin:0 0 12px;color:#b7a78e}
-.placeholder{font-size:.84rem;color:#8f806b;font-style:italic}
-footer{margin-top:42px;padding-top:20px;border-top:3px double #806844;font-size:.8rem;color:#8f806b}
-</style></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171512">
+  <meta name="description" content="An introduction to the Mortal Appetite series, its characters, themes and dark history.">
+  <title>Mortal Appetite | Setting Introduction</title>
+  <style>
+    @font-face {
+      font-family: "LewisStockton";
+      src: url("../archive-assets/LewisFont.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --background: #171512;
+      --panel: #211c17;
+      --panel-soft: #261f18;
+      --gold: #c5a875;
+      --gold-dim: #806b4c;
+      --ivory: #e6dcc7;
+      --muted: #b0a28a;
+      --line: rgba(184,157,111,.55);
+      --content-width: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ivory);
+      background-color: var(--background);
+      background-image:
+        radial-gradient(ellipse at 50% -12%, rgba(105,76,48,.2), transparent 42rem),
+        radial-gradient(ellipse at 8% 38%, rgba(74,54,37,.12), transparent 34rem),
+        repeating-linear-gradient(0deg, rgba(215,190,145,.012) 0, rgba(215,190,145,.012) 1px, transparent 1px, transparent 5px);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: #e4c98f; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .topbar {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      border-bottom: 3px double #806844;
+      background: rgba(24,21,17,.96);
+      box-shadow: 0 5px 24px rgba(0,0,0,.3);
+    }
+    .topbar-inner, main, .footer-inner { width: min(var(--content-width), calc(100% - 44px)); margin: 0 auto; }
+    .topbar-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .brand { color:#eadfc9; font-size:.78rem; letter-spacing:.18em; }
+    .back-link { color:#c5ad83; font-size:.88rem; }
+    .hero { padding: 64px 0 34px; border-bottom:1px solid rgba(184,157,111,.18); }
+    .eyebrow { margin:0 0 12px; color:var(--gold); text-transform:uppercase; letter-spacing:.2em; font-size:.72rem; }
+    h1, h2, h3 { font-family:"LewisStockton", Georgia, serif; font-weight:normal; }
+    h1 { margin:0; color:#e8d8b8; font-size:clamp(2.5rem, 6vw, 4.7rem); line-height:1.08; }
+    .subtitle { max-width:760px; margin:18px 0 0; color:var(--muted); font-size:1.08rem; font-style:italic; }
+    .contents { display:flex; flex-wrap:wrap; gap:10px 22px; padding:20px 0 0; font-size:.82rem; }
+    .contents a { border-bottom:1px solid rgba(197,168,117,.35); padding-bottom:2px; }
+    .sections { padding: 34px 0 72px; display:grid; gap:16px; }
+    .section-card {
+      border:1px solid var(--line);
+      background:linear-gradient(115deg, rgba(42,32,24,.96), rgba(29,24,19,.98));
+      box-shadow: inset 0 1px 0 rgba(255,230,185,.055), 0 5px 18px rgba(0,0,0,.16);
+      padding:25px 30px 28px;
+      scroll-margin-top:24px;
+    }
+    .section-card h2 { margin:0 0 3px; color:#e7d6b4; font-size:clamp(1.45rem, 3vw, 2rem); line-height:1.25; }
+    .section-deck { margin:0 0 21px; color:#a99b84; font-size:.94rem; font-style:italic; }
+    .section-card p { max-width:900px; margin:0 0 15px; color:#d0c4ad; }
+    .section-card p:last-child { margin-bottom:0; }
+    .glance-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; margin:20px 0 22px; }
+    .glance-item { border-left:2px solid #987c52; padding:8px 13px; background:rgba(255,239,205,.025); }
+    .glance-item strong { display:block; color:#d8bd8b; font-size:.77rem; text-transform:uppercase; letter-spacing:.12em; font-weight:normal; margin-bottom:3px; }
+    .glance-item span { color:#d4c8b2; }
+    .calendar-note { border-top:1px solid rgba(184,157,111,.25); border-bottom:1px solid rgba(184,157,111,.25); margin:20px 0; padding:14px 0; color:#e0cfad; }
+    .calendar-note strong { color:#d5b77f; font-weight:normal; }
+    .reading-path { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:22px 0; counter-reset: path; }
+    .reading-step { position:relative; padding:15px 17px 15px 54px; border:1px solid rgba(184,157,111,.28); background:rgba(255,239,205,.025); counter-increment:path; }
+    .reading-step::before { content:counter(path,decimal-leading-zero); position:absolute; left:16px; top:14px; color:#c5a875; font-size:.82rem; letter-spacing:.08em; }
+    .reading-step strong { display:block; color:#dfc99f; font-weight:normal; margin-bottom:3px; }
+    .reading-step span { display:block; color:#bdb09a; font-size:.91rem; }
+    .archive-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:22px 0 4px; }
+    .archive-category { padding:15px 17px; border:1px solid rgba(184,157,111,.28); background:rgba(255,239,205,.025); }
+    .archive-category h3 { margin:0 0 5px; color:#dfc99f; font-size:1.12rem; }
+    .archive-category p { margin:0; color:#bdb09a; font-size:.91rem; }
+    .archive-category em { color:#d2b985; font-style:normal; }
+    .closing-note { margin-top:22px !important; padding:15px 18px; border-left:2px solid #987c52; background:rgba(255,239,205,.025); color:#d8c9ae !important; }
+    .footer { border-top:3px double #806844; padding:22px 0 30px; color:#897b65; font-size:.8rem; }
+    .footer-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    @media(max-width:650px) {
+      .topbar-inner, main, .footer-inner { width:calc(100% - 30px); }
+      .hero { padding:45px 0 28px; }
+      .section-card { padding:21px 19px 23px; }
+      .glance-grid, .reading-path, .archive-grid { grid-template-columns:1fr; }
+      .contents { gap:9px 15px; }
+    }
+  </style>
+</head>
 <body>
-<nav><a href="../index.html">THE ARCHIVES</a> &nbsp; / &nbsp; SETTING INTRODUCTION</nav>
-<main>
-<p class="kicker">A reader’s guide</p>
-<h1>Mortal Appetite</h1>
-<p class="lead">An introduction to the series and a guide to its stories.</p>
-<hr class="rule">
-<section class="panel"><h2>At a glance</h2><p class="placeholder">A short, spoiler-light introduction to the setting will go here.</p></section>
-<section class="panel"><h2>The world and its premise</h2><p class="placeholder">The central idea, tone, era, location and defining features of the setting.</p></section>
-<section class="panel"><h2>Where to begin</h2><p class="placeholder">A suggested starting point, followed by the best order in which to explore the material.</p></section>
-<section class="panel"><h2>What you’ll find in the archive</h2><p class="placeholder">A guide to the main categories, important records and related works.</p></section>
-<footer><a href="../index.html">← Return to the main index</a></footer>
-</main></body></html>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">LEWIS STOCKTON · THE ARCHIVES</a>
+      <a class="back-link" href="../index.html">← Return to the archive</a>
+    </div>
+  </header>
+
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Series introduction</p>
+      <h1>Mortal Appetite</h1>
+      <p class="subtitle">A guide to the series, its characters, the Concordia Mortis and the darkness beneath ordinary life.</p>
+      <nav class="contents" aria-label="On this page">
+        <a href="#at-a-glance">At a Glance</a>
+        <a href="#premise">The World and Its Premise</a>
+        <a href="#begin">Where to Begin</a>
+        <a href="#archive">What You'll Find in the Archive</a>
+      </nav>
+    </header>
+
+    <div class="sections">
+      <section class="section-card" id="at-a-glance">
+        <h2>At a Glance</h2>
+        <p class="section-deck">A short introduction to the series and its central concerns.</p>
+        <div class="glance-grid">
+          <div class="glance-item"><strong>Genre</strong><span>Psychological horror, crime and dark literary fiction.</span></div>
+          <div class="glance-item"><strong>Period</strong><span>The central story begins in the late 1990s, with the opening events dated from November 1999.</span></div>
+          <div class="glance-item"><strong>Central Figures</strong><span>Chloe Harren, born Solveig Goorhuis, and her biological father, Arend Goorhuis.</span></div>
+          <div class="glance-item"><strong>Defining Influence</strong><span>The Concordia Mortis, an old religious tradition whose beliefs shape Arend's understanding of death, remembrance and family.</span></div>
+        </div>
+        <p><em>Mortal Appetite</em> explores the boundaries between care and control, identity and inheritance, and the terrible things people can teach themselves to call love.</p>
+      </section>
+
+      <section class="section-card" id="premise">
+        <h2>The World and Its Premise</h2>
+        <p class="section-deck">A grounded world in which the most disturbing horrors are often hidden behind familiar faces.</p>
+        <p><em>Mortal Appetite</em> is a psychological horror series set against the recognisable backdrop of the late twentieth century. Its horror does not depend on a supernatural explanation: it grows from people, their histories, their appetites and the stories they tell themselves to justify what they do.</p>
+        <p>At the centre of the series is Chloe Harren, a young woman whose life has been shaped by loss, survival and a past she does not fully understand. Her path brings her into the orbit of Arend Goorhuis, a cultivated funeral director and doctor who is also her biological father. Arend approaches their relationship through his own distorted ideas of family, tradition and belonging.</p>
+        <p>Those ideas are bound to the Concordia Mortis, a religious tradition originating in Northern Europe. Its beliefs concern remembrance, preservation and the refusal to treat the dead as waste. What those principles mean in practice — and how they can be twisted by the people who inherit them — forms one of the series' central tensions.</p>
+        <p>The result is an intimate horror about manipulation, identity, grief and the uneasy relationship between tenderness and cruelty.</p>
+      </section>
+
+      <section class="section-card" id="begin">
+        <h2>Where to Begin</h2>
+        <p class="section-deck">A suggested route for readers encountering the series for the first time.</p>
+        <div class="glance-grid">
+          <div class="glance-item"><strong>01 · The Story</strong><span>Begin with <em>An Education in Flesh</em>, the first book in the Mortal Appetite series.</span></div>
+          <div class="glance-item"><strong>02 · Chloe Harren</strong><span>Meet Chloe and learn about the life, losses and unanswered questions that shape her.</span></div>
+          <div class="glance-item"><strong>03 · Arend Goorhuis</strong><span>Explore Arend's history, worldview and connection to Chloe.</span></div>
+          <div class="glance-item"><strong>04 · The Concordia Mortis</strong><span>Read about the tradition behind Arend's beliefs and the history that informs them.</span></div>
+        </div>
+        <p>Character histories and background records provide additional context, but the story itself is the best place to begin. Some archive entries may reveal details that are better discovered as the narrative unfolds.</p>
+      </section>
+
+      <section class="section-card" id="archive">
+        <h2>What You'll Find in the Archive</h2>
+        <p class="section-deck">A reference guide to the people, history and ideas behind the series.</p>
+        <p>The Mortal Appetite archive brings together material that supports and expands the novels. It is intended as a companion to the fiction, collecting details that may not all appear directly in the narrative.</p>
+        <div class="glance-grid">
+          <div class="glance-item"><strong>Characters</strong><span>Profiles, relationships, personal histories and defining details.</span></div>
+          <div class="glance-item"><strong>Groups and Beliefs</strong><span>The Concordia Mortis, its origins, traditions and religious ideas.</span></div>
+          <div class="glance-item"><strong>Places</strong><span>Locations connected to the characters and events of the series.</span></div>
+          <div class="glance-item"><strong>Story and Timeline</strong><span>Books, events and chronology surrounding the series.</span></div>
+        </div>
+        <p>Entries will be expanded as the setting develops. Where a subject has its own article, the archive will provide a place to explore it in greater depth.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner"><span>Mortal Appetite · The Archives of Lewis Stockton</span><a href="../index.html">Return to the main archive ↑</a></div>
+  </footer>
+</body>
+</html>

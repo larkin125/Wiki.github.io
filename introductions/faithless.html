@@ -1,35 +1,157 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171512"><title>Faithless | Setting Introduction</title>
-<style>
-@font-face{font-family:"LewisStockton";src:url("../archive-assets/LewisFont.ttf") format("truetype");font-display:swap}
-*{box-sizing:border-box}body{margin:0;background:#171512;color:#e6dcc7;font-family:Georgia,"Times New Roman",serif;line-height:1.75;background-image:radial-gradient(ellipse at 50% 0,rgba(105,76,48,.2),transparent 38rem)}
-a{color:#c5a875;text-decoration:none}a:hover{text-decoration:underline}
-main{width:min(900px,calc(100% - 40px));margin:0 auto;padding:42px 0 80px}
-nav{border-bottom:3px double #806844;padding:18px max(20px,calc((100% - 900px)/2));background:#181511;color:#c5a875;font-size:.8rem;letter-spacing:.08em}
-.kicker{color:#b18d5d;text-transform:uppercase;letter-spacing:.22em;font-size:.68rem}
-h1,h2,h3{font-family:"LewisStockton",Georgia,serif;font-weight:400;line-height:1.2}
-h1{font-size:clamp(2.5rem,7vw,4.6rem);margin:10px 0;color:#eadcc1}
-.lead{font-size:1.08rem;color:#b9aa91;max-width:700px}
-.rule{border:0;border-top:1px solid rgba(184,157,111,.3);margin:34px 0}
-.panel{border:1px solid #806844;background:rgba(48,36,25,.48);padding:24px 27px;margin:16px 0}
-h2{font-size:1.65rem;margin:0 0 8px;color:#d9c7a6}
-p{margin:0 0 12px;color:#b7a78e}
-.placeholder{font-size:.84rem;color:#8f806b;font-style:italic}
-footer{margin-top:42px;padding-top:20px;border-top:3px double #806844;font-size:.8rem;color:#8f806b}
-</style></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171512">
+  <meta name="description" content="A spoiler-free introduction to Faithless, a grounded contemporary drama about troubled young people, survival and identity.">
+  <title>Faithless | Setting Introduction</title>
+  <style>
+    @font-face {
+      font-family: "LewisStockton";
+      src: url("../archive-assets/LewisFont.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --background: #171512;
+      --panel: #211c17;
+      --panel-soft: #261f18;
+      --gold: #c5a875;
+      --gold-dim: #806b4c;
+      --ivory: #e6dcc7;
+      --muted: #b0a28a;
+      --line: rgba(184,157,111,.55);
+      --content-width: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ivory);
+      background-color: var(--background);
+      background-image:
+        radial-gradient(ellipse at 50% -12%, rgba(105,76,48,.2), transparent 42rem),
+        radial-gradient(ellipse at 8% 38%, rgba(74,54,37,.12), transparent 34rem),
+        repeating-linear-gradient(0deg, rgba(215,190,145,.012) 0, rgba(215,190,145,.012) 1px, transparent 1px, transparent 5px);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: #e4c98f; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .topbar {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      border-bottom: 3px double #806844;
+      background: rgba(24,21,17,.96);
+      box-shadow: 0 5px 24px rgba(0,0,0,.3);
+    }
+    .topbar-inner, main, .footer-inner { width: min(var(--content-width), calc(100% - 44px)); margin: 0 auto; }
+    .topbar-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .brand { color:#eadfc9; font-size:.78rem; letter-spacing:.18em; }
+    .back-link { color:#c5ad83; font-size:.88rem; }
+    .hero { padding: 64px 0 34px; border-bottom:1px solid rgba(184,157,111,.18); }
+    .eyebrow { margin:0 0 12px; color:var(--gold); text-transform:uppercase; letter-spacing:.2em; font-size:.72rem; }
+    h1, h2, h3 { font-family:"LewisStockton", Georgia, serif; font-weight:normal; }
+    h1 { margin:0; color:#e8d8b8; font-size:clamp(2.5rem, 6vw, 4.7rem); line-height:1.08; }
+    .subtitle { max-width:760px; margin:18px 0 0; color:var(--muted); font-size:1.08rem; font-style:italic; }
+    .contents { display:flex; flex-wrap:wrap; gap:10px 22px; padding:20px 0 0; font-size:.82rem; }
+    .contents a { border-bottom:1px solid rgba(197,168,117,.35); padding-bottom:2px; }
+    .sections { padding: 34px 0 72px; display:grid; gap:16px; }
+    .section-card {
+      border:1px solid var(--line);
+      background:linear-gradient(115deg, rgba(42,32,24,.96), rgba(29,24,19,.98));
+      box-shadow: inset 0 1px 0 rgba(255,230,185,.055), 0 5px 18px rgba(0,0,0,.16);
+      padding:25px 30px 28px;
+      scroll-margin-top:24px;
+    }
+    .section-card h2 { margin:0 0 3px; color:#e7d6b4; font-size:clamp(1.45rem, 3vw, 2rem); line-height:1.25; }
+    .section-deck { margin:0 0 21px; color:#a99b84; font-size:.94rem; font-style:italic; }
+    .section-card p { max-width:900px; margin:0 0 15px; color:#d0c4ad; }
+    .section-card p:last-child { margin-bottom:0; }
+    .glance-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; margin:20px 0 22px; }
+    .glance-item { border-left:2px solid #987c52; padding:8px 13px; background:rgba(255,239,205,.025); }
+    .glance-item strong { display:block; color:#d8bd8b; font-size:.77rem; text-transform:uppercase; letter-spacing:.12em; font-weight:normal; margin-bottom:3px; }
+    .glance-item span { color:#d4c8b2; }
+    .footer { border-top:3px double #806844; padding:22px 0 30px; color:#897b65; font-size:.8rem; }
+    .footer-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    @media(max-width:650px) {
+      .topbar-inner, main, .footer-inner { width:calc(100% - 30px); }
+      .hero { padding:45px 0 28px; }
+      .section-card { padding:21px 19px 23px; }
+      .glance-grid { grid-template-columns:1fr; }
+      .contents { gap:9px 15px; }
+    }
+  </style>
+</head>
 <body>
-<nav><a href="../index.html">THE ARCHIVES</a> &nbsp; / &nbsp; SETTING INTRODUCTION</nav>
-<main>
-<p class="kicker">A reader’s guide</p>
-<h1>Faithless</h1>
-<p class="lead">An introduction to the setting and a guide to its characters.</p>
-<hr class="rule">
-<section class="panel"><h2>At a glance</h2><p class="placeholder">A short, spoiler-light introduction to the setting will go here.</p></section>
-<section class="panel"><h2>The world and its premise</h2><p class="placeholder">The central idea, tone, era, location and defining features of the setting.</p></section>
-<section class="panel"><h2>Where to begin</h2><p class="placeholder">A suggested starting point, followed by the best order in which to explore the material.</p></section>
-<section class="panel"><h2>What you’ll find in the archive</h2><p class="placeholder">A guide to the main categories, important records and related works.</p></section>
-<footer><a href="../index.html">← Return to the main index</a></footer>
-</main></body></html>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">LEWIS STOCKTON · THE ARCHIVES</a>
+      <a class="back-link" href="../index.html">← Return to the archive</a>
+    </div>
+  </header>
+
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Setting introduction</p>
+      <h1>Faithless</h1>
+      <p class="subtitle">A character-driven drama about troubled lives, fragile connections and finding a way forward in a world that offers few easy answers.</p>
+      <nav class="contents" aria-label="On this page">
+        <a href="#at-a-glance">At a Glance</a>
+        <a href="#premise">The World and Its Premise</a>
+        <a href="#begin">Where to Begin</a>
+        <a href="#archive">What You'll Find in the Archive</a>
+      </nav>
+    </header>
+
+    <div class="sections">
+      <section class="section-card" id="at-a-glance">
+        <h2>At a Glance</h2>
+        <p class="section-deck">A short, spoiler-free introduction to the setting.</p>
+        <div class="glance-grid">
+          <div class="glance-item"><strong>Genre</strong><span>Contemporary drama with gritty, character-focused storytelling and punk sensibilities.</span></div>
+          <div class="glance-item"><strong>Setting</strong><span>A modern-day, grounded world shaped by hardship and the decay of its urban surroundings.</span></div>
+          <div class="glance-item"><strong>Central Themes</strong><span>Survival, identity, friendship, violence, lost youth, and the cycles that are difficult to escape.</span></div>
+          <div class="glance-item"><strong>Ensemble</strong><span>Faith Hopkins, Becky Butcher, Nicole, Terri, Willow and Aiden.</span></div>
+        </div>
+      </section>
+
+      <section class="section-card" id="premise">
+        <h2>The World and Its Premise</h2>
+        <p class="section-deck">A grounded story about young people navigating difficult lives and complicated relationships.</p>
+        <p>Faithless is a modern-day, character-driven setting centred on troubled young people trying to make their way through a world that can be harsh, unfair and unforgiving. Its stories are rooted in recognisable human experiences rather than extraordinary powers or fantastical events.</p>
+        <p>The setting explores friendship, identity, violence and survival, following people whose circumstances and choices shape the paths available to them. Relationships can offer support and belonging, but they can also become sources of conflict, pressure and hurt.</p>
+        <p>Its atmosphere is gritty and often bleak, with punk sensibilities and an emphasis on the rough edges of contemporary life. Beneath that surface, the stories are concerned with youth, vulnerability, resilience and the search for connection.</p>
+        <p>At its centre is an ensemble of characters, each with their own identity and place in the wider social world. Faith Hopkins, Becky Butcher, Nicole, Terri, Willow and Aiden form part of that cast.</p>
+      </section>
+
+      <section class="section-card" id="begin">
+        <h2>Where to Begin</h2>
+        <p class="section-deck">Start with the characters and follow the stories as their lives intersect.</p>
+        <p>Faith Hopkins provides the central point of entry into the setting. From there, the character profiles introduce the wider ensemble and offer a sense of the different personalities, circumstances and interests that make up Faithless.</p>
+        <p>Becky Butcher, Nicole, Terri, Willow and Aiden each bring a different perspective to the setting. Their individual archive entries provide the best starting point for getting to know the cast without giving away story developments.</p>
+        <p>Faithless is designed around its characters and their interactions, so the archive can be explored through the people and subjects that interest you most.</p>
+      </section>
+
+      <section class="section-card" id="archive">
+        <h2>What You'll Find in the Archive</h2>
+        <p class="section-deck">A reference guide to the people, places and material that make up the setting.</p>
+        <p><strong>Characters:</strong> Profiles introducing the central cast, their backgrounds, interests and defining characteristics.</p>
+        <p><strong>Relationships:</strong> The connections and tensions between characters, and the ways their lives overlap.</p>
+        <p><strong>Places:</strong> Locations that provide the backdrop to the setting and its everyday stories.</p>
+        <p><strong>Stories and events:</strong> Records of the narrative, its developments and the events that shape the characters' lives.</p>
+        <p>The archive is intended to grow alongside the setting. Individual entries may contain more detail than this introduction, so readers wishing to avoid all story information should begin with the character introductions.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner"><span>Faithless · The Archives of Lewis Stockton</span><a href="../index.html">Return to the main archive ↑</a></div>
+  </footer>
+</body>
+</html>
