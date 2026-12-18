@@ -1,35 +1,190 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171512"><title>The World of Fera | Setting Introduction</title>
-<style>
-@font-face{font-family:"LewisStockton";src:url("../archive-assets/LewisFont.ttf") format("truetype");font-display:swap}
-*{box-sizing:border-box}body{margin:0;background:#171512;color:#e6dcc7;font-family:Georgia,"Times New Roman",serif;line-height:1.75;background-image:radial-gradient(ellipse at 50% 0,rgba(105,76,48,.2),transparent 38rem)}
-a{color:#c5a875;text-decoration:none}a:hover{text-decoration:underline}
-main{width:min(900px,calc(100% - 40px));margin:0 auto;padding:42px 0 80px}
-nav{border-bottom:3px double #806844;padding:18px max(20px,calc((100% - 900px)/2));background:#181511;color:#c5a875;font-size:.8rem;letter-spacing:.08em}
-.kicker{color:#b18d5d;text-transform:uppercase;letter-spacing:.22em;font-size:.68rem}
-h1,h2,h3{font-family:"LewisStockton",Georgia,serif;font-weight:400;line-height:1.2}
-h1{font-size:clamp(2.5rem,7vw,4.6rem);margin:10px 0;color:#eadcc1}
-.lead{font-size:1.08rem;color:#b9aa91;max-width:700px}
-.rule{border:0;border-top:1px solid rgba(184,157,111,.3);margin:34px 0}
-.panel{border:1px solid #806844;background:rgba(48,36,25,.48);padding:24px 27px;margin:16px 0}
-h2{font-size:1.65rem;margin:0 0 8px;color:#d9c7a6}
-p{margin:0 0 12px;color:#b7a78e}
-.placeholder{font-size:.84rem;color:#8f806b;font-style:italic}
-footer{margin-top:42px;padding-top:20px;border-top:3px double #806844;font-size:.8rem;color:#8f806b}
-</style></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171512">
+  <meta name="description" content="An introduction to the World of Fera: its defining features, history and lore.">
+  <title>The World of Fera | Setting Introduction</title>
+  <style>
+    @font-face {
+      font-family: "LewisStockton";
+      src: url("../archive-assets/LewisFont.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --background: #171512;
+      --panel: #211c17;
+      --panel-soft: #261f18;
+      --gold: #c5a875;
+      --gold-dim: #806b4c;
+      --ivory: #e6dcc7;
+      --muted: #b0a28a;
+      --line: rgba(184,157,111,.55);
+      --content-width: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ivory);
+      background-color: var(--background);
+      background-image:
+        radial-gradient(ellipse at 50% -12%, rgba(105,76,48,.2), transparent 42rem),
+        radial-gradient(ellipse at 8% 38%, rgba(74,54,37,.12), transparent 34rem),
+        repeating-linear-gradient(0deg, rgba(215,190,145,.012) 0, rgba(215,190,145,.012) 1px, transparent 1px, transparent 5px);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.7;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: #e4c98f; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .topbar {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      border-bottom: 3px double #806844;
+      background: rgba(24,21,17,.96);
+      box-shadow: 0 5px 24px rgba(0,0,0,.3);
+    }
+    .topbar-inner, main, .footer-inner { width: min(var(--content-width), calc(100% - 44px)); margin: 0 auto; }
+    .topbar-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .brand { color:#eadfc9; font-size:.78rem; letter-spacing:.18em; }
+    .back-link { color:#c5ad83; font-size:.88rem; }
+    .hero { padding: 64px 0 34px; border-bottom:1px solid rgba(184,157,111,.18); }
+    .eyebrow { margin:0 0 12px; color:var(--gold); text-transform:uppercase; letter-spacing:.2em; font-size:.72rem; }
+    h1, h2, h3 { font-family:"LewisStockton", Georgia, serif; font-weight:normal; }
+    h1 { margin:0; color:#e8d8b8; font-size:clamp(2.5rem, 6vw, 4.7rem); line-height:1.08; }
+    .subtitle { max-width:760px; margin:18px 0 0; color:var(--muted); font-size:1.08rem; font-style:italic; }
+    .contents { display:flex; flex-wrap:wrap; gap:10px 22px; padding:20px 0 0; font-size:.82rem; }
+    .contents a { border-bottom:1px solid rgba(197,168,117,.35); padding-bottom:2px; }
+    .sections { padding: 34px 0 72px; display:grid; gap:16px; }
+    .section-card {
+      border:1px solid var(--line);
+      background:linear-gradient(115deg, rgba(42,32,24,.96), rgba(29,24,19,.98));
+      box-shadow: inset 0 1px 0 rgba(255,230,185,.055), 0 5px 18px rgba(0,0,0,.16);
+      padding:25px 30px 28px;
+      scroll-margin-top:24px;
+    }
+    .section-card h2 { margin:0 0 3px; color:#e7d6b4; font-size:clamp(1.45rem, 3vw, 2rem); line-height:1.25; }
+    .section-deck { margin:0 0 21px; color:#a99b84; font-size:.94rem; font-style:italic; }
+    .section-card p { max-width:900px; margin:0 0 15px; color:#d0c4ad; }
+    .section-card p:last-child { margin-bottom:0; }
+    .glance-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; margin:20px 0 22px; }
+    .glance-item { border-left:2px solid #987c52; padding:8px 13px; background:rgba(255,239,205,.025); }
+    .glance-item strong { display:block; color:#d8bd8b; font-size:.77rem; text-transform:uppercase; letter-spacing:.12em; font-weight:normal; margin-bottom:3px; }
+    .glance-item span { color:#d4c8b2; }
+    .calendar-note { border-top:1px solid rgba(184,157,111,.25); border-bottom:1px solid rgba(184,157,111,.25); margin:20px 0; padding:14px 0; color:#e0cfad; }
+    .calendar-note strong { color:#d5b77f; font-weight:normal; }
+    .reading-path { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:22px 0; counter-reset: path; }
+    .reading-step { position:relative; padding:15px 17px 15px 54px; border:1px solid rgba(184,157,111,.28); background:rgba(255,239,205,.025); counter-increment:path; }
+    .reading-step::before { content:counter(path,decimal-leading-zero); position:absolute; left:16px; top:14px; color:#c5a875; font-size:.82rem; letter-spacing:.08em; }
+    .reading-step strong { display:block; color:#dfc99f; font-weight:normal; margin-bottom:3px; }
+    .reading-step span { display:block; color:#bdb09a; font-size:.91rem; }
+    .archive-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:22px 0 4px; }
+    .archive-category { padding:15px 17px; border:1px solid rgba(184,157,111,.28); background:rgba(255,239,205,.025); }
+    .archive-category h3 { margin:0 0 5px; color:#dfc99f; font-size:1.12rem; }
+    .archive-category p { margin:0; color:#bdb09a; font-size:.91rem; }
+    .archive-category em { color:#d2b985; font-style:normal; }
+    .closing-note { margin-top:22px !important; padding:15px 18px; border-left:2px solid #987c52; background:rgba(255,239,205,.025); color:#d8c9ae !important; }
+    .footer { border-top:3px double #806844; padding:22px 0 30px; color:#897b65; font-size:.8rem; }
+    .footer-inner { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    @media(max-width:650px) {
+      .topbar-inner, main, .footer-inner { width:calc(100% - 30px); }
+      .hero { padding:45px 0 28px; }
+      .section-card { padding:21px 19px 23px; }
+      .glance-grid, .reading-path, .archive-grid { grid-template-columns:1fr; }
+      .contents { gap:9px 15px; }
+    }
+  </style>
+</head>
 <body>
-<nav><a href="../index.html">THE ARCHIVES</a> &nbsp; / &nbsp; SETTING INTRODUCTION</nav>
-<main>
-<p class="kicker">A reader’s guide</p>
-<h1>The World of Fera</h1>
-<p class="lead">An introduction to the world and a guide to exploring its archive.</p>
-<hr class="rule">
-<section class="panel"><h2>At a glance</h2><p class="placeholder">A short, spoiler-light introduction to the setting will go here.</p></section>
-<section class="panel"><h2>The world and its premise</h2><p class="placeholder">The central idea, tone, era, location and defining features of the setting.</p></section>
-<section class="panel"><h2>Where to begin</h2><p class="placeholder">A suggested starting point, followed by the best order in which to explore the material.</p></section>
-<section class="panel"><h2>What you’ll find in the archive</h2><p class="placeholder">A guide to the main categories, important records and related works.</p></section>
-<footer><a href="../index.html">← Return to the main index</a></footer>
-</main></body></html>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">LEWIS STOCKTON · THE ARCHIVES</a>
+      <a class="back-link" href="../index.html">← Return to the archive</a>
+    </div>
+  </header>
+
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Setting introduction</p>
+      <h1>The World of Fera</h1>
+      <p class="subtitle">A guide to the world, its history and the ideas that shape it.</p>
+      <nav class="contents" aria-label="On this page">
+        <a href="#at-a-glance">At a Glance</a>
+        <a href="#premise">The World and Its Premise</a>
+        <a href="#begin">Where to Begin</a>
+        <a href="#archive">What You'll Find in the Archive</a>
+      </nav>
+    </header>
+
+    <div class="sections">
+      <section class="section-card" id="at-a-glance">
+        <h2>At a Glance</h2>
+        <p class="section-deck">A short, spoiler-light introduction to the setting.</p>
+        <div class="glance-grid">
+          <div class="glance-item"><strong>Genre</strong><span>Hard Fantasy with a timeline stretching from its own ancient history to its own modern day.</span></div>
+          <div class="glance-item"><strong>Magic & Sorcery </strong><span>The Aether — an energy that has shaped the development of magic, technology and civilisation. Everyting uses energy. The Laws of Thermodynamics link to magic too.</span></div>
+          <div class="glance-item"><strong>Setting</strong><span>A world of diverse peoples, nations, cultures, religions and political powers.</span></div>
+          <div class="glance-item"><strong>Scope</strong><span>A history spanning ancient civilisations and empires through to the modern era.</span></div>
+        </div>
+        <div class="calendar-note"><strong>Fera's Calendar:</strong> In Fera, there are 500 days in a year, divided into 10 months of 50 days each, with a five-day week. The Days of the Week are : Moonday, Towerday, Wineday, Swordsday, Saintsday. The Months are: Dawn, Starfall, Windsend, Skyrest, Midyear, Sunfall, Harvest, Dusk, Heathswrath, Godsnight.</div>
+		</section>
+
+      <section class="section-card" id="premise">
+        <h2>The World and Its Premise</h2>
+        <p class="section-deck">The central idea, tone, era, location and defining features of the setting.</p>
+        <p>The World of Fera is a hard-fantasy setting built around a world with its own long history, peoples, cultures and competing powers. Its story stretches from ancient civilisations and the rise of empires to a recognisable modern era. The past is not distant decoration: the beliefs, borders, institutions and conflicts of earlier generations continue to shape the world that exists now.</p>
+        <p>Fera is home to many different peoples and ways of life. Nations and cultures have developed their own identities, traditions, languages and systems of power. Some have been shaped by long-established customs; others by conquest, political change, migration, technological development or the consequences of historical events. No single kingdom, people or institution represents the whole of Fera.</p>
+        <p>One of the setting's defining features is <strong>Aether</strong>. Aether is an energy that underpins the setting's approach to sorcery and has consequences beyond the practice of magic itself. Fera treats energy as a fundamental part of how things work: the principles that govern the physical world also matter when considering magical phenomena. The Laws of Thermodynamics therefore have a place in the way magic is understood, rather than sorcery existing as something wholly separate from the world's natural principles.</p>
+        <p>This gives Fera a world in which magic, technology and civilisation are connected to the same underlying questions of energy, limitation and consequence. Its history, societies and supernatural elements are intended to belong to one coherent setting, rather than separate pieces of fantasy lore.</p>
+        <p>The result is a setting that can move between the grand scale of empires and historical change and the smaller scale of individual lives. The archive explores both: the structures that shape Fera and the people who live within them.</p>
+      </section>
+
+      <section class="section-card" id="begin">
+        <h2>Where to Begin</h2>
+        <p class="section-deck">A suggested starting point, followed by the best order in which to explore the material.</p>
+        <p>If you are new to Fera, the best approach is to begin with the foundations of the setting before following its history, peoples and institutions. You do not need to read every entry in order. The archive is designed to be explored by subject, and individual articles often make sense on their own.</p>
+        <div class="reading-path">
+          <div class="reading-step"><strong>Start with the foundations</strong><span>Read this introduction, then explore <em>Cosmology &amp; Religion</em> for the setting's cosmological and religious material.</span></div>
+          <div class="reading-step"><strong>Get your bearings in time</strong><span>Visit <em>Time &amp; Events</em> to familiarise yourself with Fera's calendar and recorded events.</span></div>
+          <div class="reading-step"><strong>Explore the world itself</strong><span>Browse <em>Locations</em> to discover the places and regions in which the setting unfolds.</span></div>
+          <div class="reading-step"><strong>Meet its peoples</strong><span>Explore <em>Races</em> and <em>Languages</em> to learn about the inhabitants of Fera and the ways they communicate.</span></div>
+          <div class="reading-step"><strong>Understand its societies</strong><span>Continue through <em>Nations &amp; Cultures</em> and <em>Organisations</em> to see how communities and institutions are structured.</span></div>
+          <div class="reading-step"><strong>Discover its individuals</strong><span>Browse <em>People</em> for the characters, historical figures and other individuals connected to the setting.</span></div>
+          <div class="reading-step"><strong>Learn about its magic</strong><span>Read <em>Sorcery</em> to explore Aether and the principles and practices associated with magic.</span></div>
+          <div class="reading-step"><strong>Explore its material culture</strong><span>Finish with <em>Items and Architecture</em>, including artistic renditions and visual material.</span></div>
+        </div>
+        <p>You can also follow references between articles as you read. A person may lead you to a nation, an event may explain the history of a location, and an organisation may connect several otherwise separate subjects. Following those connections is part of exploring Fera.</p>
+      </section>
+
+      <section class="section-card" id="archive">
+        <h2>What You'll Find in the Archive</h2>
+        <p class="section-deck">A guide to the main categories, important records and related works.</p>
+        <p>The World of Fera archive is organised into subject categories. Each category gathers related entries so that you can browse a particular aspect of the setting without needing to follow a single fixed reading order.</p>
+        <div class="archive-grid">
+          <div class="archive-category"><h3>Cosmology &amp; Religion</h3><p>Material concerning the wider cosmological framework and religious subjects, including <em>Astrology</em> and <em>The Pantheon</em>.</p></div>
+          <div class="archive-category"><h3>Time &amp; Events</h3><p>Fera's calendar and records of events, including <em>Calendar</em> and <em>Events</em>.</p></div>
+          <div class="archive-category"><h3>Items and Architecture</h3><p>Objects, constructed works and visual material associated with the setting, including <em>Artistic Renditions</em>.</p></div>
+          <div class="archive-category"><h3>Languages</h3><p>Languages and linguistic material found across the world of Fera.</p></div>
+          <div class="archive-category"><h3>Locations</h3><p>Places and geographical entries that establish where the people and events of Fera belong.</p></div>
+          <div class="archive-category"><h3>Nations &amp; Cultures</h3><p>The nations, societies, cultural identities and traditions that shape life across Fera.</p></div>
+          <div class="archive-category"><h3>Organisations</h3><p>Groups, institutions and organised bodies that hold influence or serve a purpose within the setting.</p></div>
+          <div class="archive-category"><h3>People</h3><p>Entries on the individuals who inhabit Fera, from central characters to figures recorded in its history.</p></div>
+          <div class="archive-category"><h3>Races</h3><p>The different peoples and races of Fera, and the entries that explore their place in the world.</p></div>
+          <div class="archive-category"><h3>Sorcery</h3><p>The setting's magical systems and practices, including material relating to Aether and the principles that govern its use.</p></div>
+        </div>
+        <p class="closing-note">The archive will continue to grow as the setting develops. Some subjects may be explored across several categories, and entries may refer to one another. When in doubt, use the category structure to browse broadly, then follow the references within individual articles to explore the connections.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner"><span>The World of Fera · The Archives of Lewis Stockton</span><a href="../index.html">Return to the main archive ↑</a></div>
+  </footer>
+</body>
+</html>
