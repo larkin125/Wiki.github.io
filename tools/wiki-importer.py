@@ -160,7 +160,7 @@ def write_category_pages(site, setting, tree):
             entries=''.join(f'<li><a href="{html.escape(x.name)}">{html.escape(x.stem.replace("-", " ").title())}</a></li>' for x in child_articles)
             ccontent=f'<p class="article-lede">Browse the {html.escape(child)} collection.</p><h2>Articles</h2><ul>{entries or "<li>Articles imported into this section will appear here.</li>"}</ul>'
             css=Path(__cfile__).parent if False else None
-            css_href=Path(__import__('os').path.relpath(site/'archive-assets/archive.css', cdir)).as_posix()
+            css_href=Path(__import__('os').path.relpath(site/'archive-assets/css/archive.css', cdir)).as_posix()
             back=Path(__import__('os').path.relpath(setting_root/'index.html', cdir)).as_posix()
             (cdir/'index.html').write_text(page_shell(child, f'{html.escape(parent)} / {html.escape(child)}', ccontent, css_href, back, label), encoding='utf-8')
             rel=Path(slugify(child))/'index.html'
@@ -170,7 +170,7 @@ def write_category_pages(site, setting, tree):
         content='<p class="article-lede">Browse this section of the archive.</p>'
         if children: content+='<h2>Subcategories</h2><ul>'+''.join(links)+'</ul>'
         content+='<h2>Articles</h2><ul>'+ (direct_links or '<li>Imported articles will appear here.</li>')+'</ul>'
-        css_href=Path(__import__('os').path.relpath(site/'archive-assets/archive.css', pdir)).as_posix()
+        css_href=Path(__import__('os').path.relpath(site/'archive-assets/css/archive.css', pdir)).as_posix()
         back=Path(__import__('os').path.relpath(setting_root/'index.html', pdir)).as_posix()
         (pdir/'index.html').write_text(page_shell(parent, parent, content, css_href, back, label), encoding='utf-8')
 
@@ -232,7 +232,7 @@ def wrap(src, site, setting, parent, child, destination, link_targets=None):
     infobox=rewrite_internal_links(infobox, destination, link_targets or {}) if infobox else ''
     label=html.escape(SETTINGS[setting])
     rel=lambda p: Path(__import__('os').path.relpath(p, destination.parent)).as_posix()
-    css=rel(site/'archive-assets/archive.css'); setting_link=rel(site/'settings'/setting/'index.html'); home=rel(site/'index.html')
+    css=rel(site/'archive-assets/css/archive.css'); setting_link=rel(site/'settings'/setting/'index.html'); home=rel(site/'index.html')
     crumb=html.escape(parent)+(f' / {html.escape(child)}' if child else '')
     infobox_html=f'<aside class="article-infobox" aria-label="Article information"><div class="infobox-heading">{title_text} · Information</div><div class="infobox-body">{infobox}</div></aside>' if infobox else ''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | {label}</title><link rel="stylesheet" href="{css}"></head><body class="article-page"><header class="archive-header"><a class="archive-brand" href="{setting_link}">{label} <span>— The Archive</span></a><nav><a href="{setting_link}">Setting</a><a href="{home}">Main Index</a></nav></header><main class="article-shell"><p class="breadcrumb"><a href="{home}">Archive</a> / <a href="{setting_link}">{label}</a> / {crumb} / {title}</p><div class="wiki-tabs" role="tablist"><a class="active" href="#article" aria-current="page">Article</a><a href="#discussion" onclick="return false" aria-disabled="true" title="Discussion is not enabled on this static archive">Discussion</a><span class="tab-spacer"></span><span class="tab-note">Archive entry</span></div><article class="article-content" id="article"><h1 class="archive-title">{title}</h1><div class="article-layout">{infobox_html}<div class="imported-article">{content}</div></div></article><footer class="article-footer"><a href="{setting_link}">Return to {label}</a></footer></main></body></html>'''
@@ -347,7 +347,7 @@ def write_nested_category_indexes(site, setting, category_paths):
         content='<p class="article-lede">Browse this section of the archive.</p>'
         if child_dirs: content+='<h2>Subcategories</h2><ul>'+sublinks+'</ul>'
         content+='<h2>Articles</h2><ul>'+(links or '<li>No articles in this section yet.</li>')+'</ul>'
-        css=Path(os.path.relpath(site/"archive-assets/archive.css",folder)).as_posix()
+        css=Path(os.path.relpath(site/"archive-assets/css/archive.css",folder)).as_posix()
         back=Path(os.path.relpath(setting_root/"index.html",folder)).as_posix()
         crumb=" / ".join(html.escape(x) for x in rel_parts)
         (folder/"index.html").write_text(page_shell(rel_parts[-1],crumb,content,css,back,label),encoding="utf-8")
@@ -483,7 +483,7 @@ def run_import_all(src, site, mode="refresh", attachments_dir=None):
             if child_dirs:
                 content += '<h2>Subcategories</h2><ul>' + sublinks + '</ul>'
             content += '<h2>Articles</h2><ul>' + (links or '<li>No articles in this section yet.</li>') + '</ul>'
-            css = Path(os.path.relpath(site / "archive-assets" / "archive.css", folder)).as_posix()
+            css = Path(os.path.relpath(site / "archive-assets" / "css" / "archive.css", folder)).as_posix()
             back = Path(os.path.relpath(site / "settings" / setting / "index.html", folder)).as_posix()
             crumb = " / ".join(html.escape(x) for x in rel_parts)
             index_file = folder / "index.html"
